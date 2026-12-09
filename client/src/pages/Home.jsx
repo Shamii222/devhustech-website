@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from '../lib/router.jsx';
 import Split from '../components/Split.jsx';
 import Logo from '../components/Logo.jsx';
@@ -6,8 +6,53 @@ import BillingToggle from '../components/BillingToggle.jsx';
 import { ServiceTile } from '../components/ServiceCard.jsx';
 import ServiceSkeleton from '../components/ServiceSkeleton.jsx';
 import { useServices } from '../lib/services.jsx';
-import { PROCESS, PROJECTS, TECH, WHY } from '../data/content.js';
-import { MOCKS } from '../data/mocks.js';
+import { PROCESS, TECH, WHY } from '../data/content.js';
+import ProjectCard, { ProjectSkeleton } from '../components/ProjectCard.jsx';
+import { fetchProjects } from '../lib/api.js';
+import { PROJECT_TYPES } from '../lib/projects.js';
+import projectsSeed from '../data/projectsSeed.js';
+import useReveal from '../lib/useReveal.js';
+
+// 05 / Selected projects: managed in the admin dashboard (add, remove, category, link, preview image).
+const STARTER = projectsSeed.map((p, i) => ({ ...p, id: `seed-${i}`, url: '' }));
+function Showcase() {
+  const [projects, setProjects] = useState(null);
+  const [type, setType] = useState('all');
+  useEffect(() => {
+    let live = true;
+    const load = () => fetchProjects().then((list) => { if (live) setProjects((list ?? STARTER).filter((p) => p.showOnHome !== false)); });
+    load();
+    const onVis = () => document.visibilityState === 'visible' && load();
+    window.addEventListener('focus', load);
+    document.addEventListener('visibilitychange', onVis);
+    return () => { live = false; window.removeEventListener('focus', load); document.removeEventListener('visibilitychange', onVis); };
+  }, []);
+  const types = PROJECT_TYPES.filter(([k]) => projects?.some((p) => p.type === k));
+  const shown = (projects || []).filter((p) => type === 'all' || p.type === type);
+  useReveal(projects, type);
+  if (projects && projects.length === 0) return null; // nothing published yet: hide the section
+
+  return (
+    <section id="h-work" className="px-5 md:px-10 py-20 md:py-24">
+      <div className="flex flex-wrap items-end justify-between gap-6 mb-4">
+        <div><p className="mono text-silver eyebrow mb-6 rise">05 / Showcase</p><Split className="display d-lg">Selected projects</Split></div>
+        <Link to="/quote" className="btn btn-ghost rise">Start yours →</Link>
+      </div>
+      <p className="mono text-mute mb-8">Our range, from single-page sites to business-level builds. Tap a project to open it.</p>
+      {types.length > 1 && (
+        <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter projects by type">
+          {[['all', 'All'], ...types].map(([k, l]) => (
+            <button key={k} type="button" onClick={() => setType(k)} aria-pressed={type === k}
+              className={`h-9 px-4 rounded-full border text-[13.5px] transition ${type === k ? 'text-white border-transparent bg-gradient-to-r from-indigo to-blue shadow-[0_6px_18px_rgba(109,92,255,.3)]' : 'border-line text-silver hover:border-indigo/50'}`}>{l}</button>
+          ))}
+        </div>
+      )}
+      <div className="grid md:grid-cols-2 gap-5" style={{ perspective: 1600 }}>
+        {!projects ? <ProjectSkeleton count={4} /> : shown.map((p, i) => <ProjectCard key={p.id} p={p} index={i} />)}
+      </div>
+    </section>
+  );
+}
 
 function Marquee() {
   const row = useRef(null);
@@ -107,21 +152,7 @@ export default function Home() {
         </ol>
       </section>
 
-      <section id="h-work" className="px-5 md:px-10 py-20 md:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-6 mb-4">
-          <div><p className="mono text-silver eyebrow mb-6 rise">05 / Showcase</p><Split className="display d-lg">Selected projects</Split></div>
-          <Link to="/quote" className="btn btn-ghost rise">Start yours →</Link>
-        </div>
-        <p className="mono text-mute mb-10">Concept builds that show our range, from single-page to business-level.</p>
-        <div className="grid md:grid-cols-2 gap-5" style={{ perspective: 1600 }}>
-          {PROJECTS.map((p, i) => (
-            <article key={p.n} className="card card-hover overflow-hidden rise" data-tilt>
-              <div className="m-3 rounded-2xl overflow-hidden border border-line aspect-[16/10]" dangerouslySetInnerHTML={{ __html: MOCKS[p.ui] }} />
-              <div className="px-6 pb-6 pt-3 flex flex-wrap items-end justify-between gap-3"><div><p className="mono text-mute">0{i + 1} / {p.t}</p><h3 className="font-display text-2xl tracking-tight mt-2">{p.n}</h3></div><span className="tag">{p.k}</span></div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Showcase />
 
       <section id="h-why" className="px-5 md:px-10 py-20 md:py-24">
         <div className="grid lg:grid-cols-12 gap-10">
