@@ -35,6 +35,19 @@ npm run dev              # http://localhost:5000/api/health
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NAME` | First admin account (used by seed)         |
 | `SMTP_*`, `MAIL_FROM`, `QUOTE_NOTIFY_TO` | Optional: email a copy of each quote request (to info@devhustech.com) |
 
+## Quote notifications
+
+Every quote request is saved in MongoDB and shown in the admin dashboard. The server can also notify the company:
+
+- **Email** to every address in `QUOTE_NOTIFY_TO` (comma-separated, default `info@devhustech.com`). Set `SMTP_USER` to
+  the company Gmail address and `SMTP_PASS` to a Gmail App password (Google Account, Security, 2-Step Verification,
+  App passwords). Other mail servers: also set `SMTP_HOST` / `SMTP_PORT`.
+- **WhatsApp** to `WHATSAPP_NOTIFY_PHONE` (for example `+27792974487`) through CallMeBot: from that WhatsApp number send
+  `I allow callmebot to send me messages` to the bot number shown on callmebot.com, then put the API key you receive
+  in `CALLMEBOT_APIKEY`.
+
+Leave a channel's variables empty to switch it off.
+
 ## First start
 
 On every start the server checks the database: if there are no services yet it adds the starting set, and if the
