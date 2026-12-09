@@ -1,8 +1,9 @@
 // Demo-only data store shared by the website preview and the admin demo.
 // Both apps are served from the same address in the preview, so they read and write the same browser storage:
-// edit a service in the admin demo → the website preview shows it; send a quote on the website → it lands in the admin inbox.
+// edit a service or project in the admin demo → the website preview shows it; send a quote on the website → it lands in the admin inbox.
 // (The real apps use the Express + MongoDB API instead; this file is only used when VITE_MOCK=1.)
 import defaultServices from '../data/defaultServices.js';
+import projectsSeed from '../data/projectsSeed.js';
 
 export const DEMO_KEY = 'dht-demo-db-v2';
 
@@ -12,15 +13,20 @@ const sampleQuotes = () => [
   { firstName: 'Demo', lastName: 'Request', email: 'demo.request@example.com', country: 'South Africa', countryCode: 'ZA', dialCode: '+27', phone: '71 555 0199', company: 'Example Logistics', service: 'Website Revamp', billing: 'one-time', message: 'Our current website is slow and outdated. We want a modern redesign while keeping our Google rankings.', status: 'contacted', notes: 'Sent revamp proposal by email.', createdAt: iso(30) },
 ].map((q, i) => ({ id: `q${i + 1}`, reference: `DHT-DEMO-${1001 + i}`, name: `${q.firstName} ${q.lastName}`, notes: '', updatedAt: q.createdAt, ...q }));
 
+const seedProjects = () => projectsSeed.map((p, i) => ({ description: '', url: '', hasImage: false, image: '', showOnHome: true, active: true, ...p, id: `p${i + 1}`, order: i, createdAt: iso(200), updatedAt: iso(200) }));
 const seed = () => ({
   services: defaultServices.map((s, i) => ({ ...s, id: `s${i + 1}`, order: i, createdAt: iso(200), updatedAt: iso(200) })),
   quotes: sampleQuotes(),
+  projects: seedProjects(),
 });
 
 export function loadDemo() {
   try {
     const d = JSON.parse(localStorage.getItem(DEMO_KEY));
-    if (d && Array.isArray(d.services) && Array.isArray(d.quotes)) return d;
+    if (d && Array.isArray(d.services) && Array.isArray(d.quotes)) {
+      if (!Array.isArray(d.projects)) { d.projects = seedProjects(); saveDemo(d); } // older demo data
+      return d;
+    }
   } catch { /* storage unavailable */ }
   const d = seed();
   saveDemo(d);

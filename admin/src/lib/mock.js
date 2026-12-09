@@ -41,6 +41,37 @@ export async function mockRequest(method, path, body) {
     if (method === 'DELETE') { db.services = db.services.filter((x) => x !== s); save(); return { ok: true }; }
   }
 
+  if (parts[0] === 'projects') {
+    const list = () => [...db.projects].sort((a, b) => a.order - b.order);
+    const clean = (b) => {
+      const out = { ...b };
+      if (out.url && !/^https?:\/\//i.test(out.url)) out.url = `https://${out.url}`;
+      if (out.image !== undefined) out.hasImage = !!out.image;
+      return out;
+    };
+    if (method === 'GET') return { projects: list() };
+    if (method === 'POST') {
+      if (!body.title) fail(400, 'Title is required');
+      const now = new Date().toISOString();
+      const p = { description: '', url: '', image: '', hasImage: false, mock: '', showOnHome: true, active: true, ...clean(body), id: 'p' + Math.random().toString(36).slice(2, 8), order: db.projects.length, createdAt: now, updatedAt: now };
+      db.projects.push(p); save(); return { project: p };
+    }
+    if (method === 'PUT' && parts[1] === 'reorder') {
+      body.ids.forEach((id, i) => { const p = db.projects.find((x) => x.id === id); if (p) p.order = i; });
+      save(); return { projects: list() };
+    }
+    const p = db.projects.find((x) => x.id === parts[1]);
+    if (!p) fail(404, 'Project not found');
+    if (method === 'PUT') {
+      const data = clean(body);
+      if (data.image !== undefined && data.hasImage) data.mock = '';
+      Object.assign(p, data, { updatedAt: new Date().toISOString() });
+      try { save(); } catch { fail(413, 'Browser storage is full: use a smaller image in demo mode'); }
+      return { project: p };
+    }
+    if (method === 'DELETE') { db.projects = db.projects.filter((x) => x !== p); save(); return { ok: true }; }
+  }
+
   if (parts[0] === 'quotes') {
     if (method === 'GET') {
       let list = [...db.quotes].sort((a, b) => b.createdAt.localeCompare(a.createdAt));

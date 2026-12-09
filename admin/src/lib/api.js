@@ -32,6 +32,14 @@ export const Services = {
   reorder: (ids) => api('PUT', '/services/reorder', { ids }).then((d) => d.services),
 };
 
+export const Projects = {
+  list: () => api('GET', '/projects/all').then((d) => d.projects),
+  create: (p) => api('POST', '/projects', p).then((d) => d.project),
+  update: (id, p) => api('PUT', `/projects/${id}`, p).then((d) => d.project),
+  remove: (id) => api('DELETE', `/projects/${id}`),
+  reorder: (ids) => api('PUT', '/projects/reorder', { ids }).then((d) => d.projects),
+};
+
 export const Quotes = {
   list: (params = {}) => api('GET', `/quotes?${new URLSearchParams(Object.entries(params).filter(([, v]) => v))}`),
   update: (id, patch) => api('PATCH', `/quotes/${id}`, patch).then((d) => d.quote),
