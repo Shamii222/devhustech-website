@@ -28,6 +28,17 @@ export async function fetchServices() {
   }
 }
 
+// Showcase projects on the home page (managed in the admin dashboard).
+export async function fetchProjects() {
+  if (MOCK) return loadDemo().projects.filter((x) => x.active !== false).sort((a, b) => a.order - b.order);
+  try {
+    const { projects } = await request('/projects');
+    return projects || [];
+  } catch {
+    return null; // unreachable: the section shows the starter concepts instead of an empty grid
+  }
+}
+
 // "Get a Quote" form → saved in MongoDB, visible in the admin dashboard.
 export async function submitQuote(payload) {
   if (MOCK) {
