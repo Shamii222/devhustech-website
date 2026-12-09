@@ -45,14 +45,14 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO — text left, 3D logo slot right (stacked on phones: logo slot above text) */}
+      {/* HERO: text left, 3D logo slot right (stacked on phones: logo slot above text) */}
       <section id="h-hero" className="relative overflow-hidden min-h-[100svh] grid md:grid-cols-12 md:items-center gap-x-8 px-5 md:px-10 pt-24 md:pt-28 pb-16">
         <div className="pointer-events-none absolute -right-[15vw] top-[10vh] w-[70vw] h-[80vh] rounded-full bg-[radial-gradient(closest-side,rgba(109,92,255,.35),rgba(59,130,246,.12)_55%,transparent)] blur-2xl" />
         <div id="slot-hero" className="logo-slot order-first md:order-last md:col-span-5 h-[30svh] min-h-[180px] md:h-[min(62vh,560px)]" aria-hidden="true" />
         <div className="relative md:col-span-7">
           <p className="mono text-silver eyebrow mb-6 md:mb-7 rise">Web development studio</p>
           <Split as="h1" className="display d-xxl max-w-[11ch]">Websites that work as hard as you do.</Split>
-          <p className="mt-6 md:mt-7 text-[16px] md:text-[17px] text-silver/90 max-w-xl rise">We design, build, host and maintain websites — from a sharp single-page site to a full business platform. On any stack you need.</p>
+          <p className="mt-6 md:mt-7 text-[16px] md:text-[17px] text-silver/90 max-w-xl rise">We design, build, host and maintain websites, from a sharp single-page site to a full business platform. On any stack you need.</p>
           <div className="mt-8 md:mt-9 flex flex-wrap gap-3 rise">
             <Link to="/quote" className="btn btn-grad btn-primary">Get a Quote <span aria-hidden="true">→</span></Link>
             <Link to="/services" className="btn btn-ghost">Explore services</Link>
@@ -65,11 +65,11 @@ export default function Home() {
         <a href="#h-statement" onClick={(e) => { e.preventDefault(); document.getElementById('h-statement')?.scrollIntoView({ behavior: 'smooth' }); }} className="hidden md:flex absolute left-10 bottom-6 mono text-mute hover:text-ink items-center gap-3"><span className="animate-bounce">↓</span> Scroll to discover</a>
       </section>
 
-      {/* STATEMENT — text left, logo slot right */}
+      {/* STATEMENT: text left, logo slot right */}
       <section id="h-statement" className="min-h-[100svh] grid md:grid-cols-12 md:items-center gap-x-8 px-5 md:px-10 py-20 md:py-24">
         <div className="md:col-span-7">
           <p className="mono text-silver eyebrow mb-8 rise">01 / Who we are</p>
-          <Split className="display d-lg">From a single landing page to a full business platform — designed, built and looked after by one team.</Split>
+          <Split className="display d-lg">From a single landing page to a full business platform. Designed, built and looked after by one team.</Split>
           <div className="mt-10 max-w-[440px] rise">
             <p className="text-silver/90 leading-relaxed">New website or a revamp of the one you already have, hosting, backend and domain if you want them, and maintenance as standard. Pay once, or spread it into a monthly plan.</p>
             <Link to="/about" className="btn btn-ghost mt-7">About DevHusTech</Link>
@@ -81,7 +81,7 @@ export default function Home() {
       <section id="h-stack" className="py-24 md:py-28 overflow-hidden">
         <p className="mono text-silver eyebrow mb-10 px-5 md:px-10 rise">02 / Any stack, on demand</p>
         <Marquee />
-        <p className="mt-10 px-5 md:px-10 text-silver/80 max-w-xl rise">Need a specific framework or technology? Tell us — we build on what your project needs, not just what we prefer.</p>
+        <p className="mt-10 px-5 md:px-10 text-silver/80 max-w-xl rise">Need a specific framework or technology? Tell us and we build on what your project needs, not just what we prefer.</p>
       </section>
 
       <section id="h-services" className="px-5 md:px-10 py-20 md:py-24">
@@ -112,7 +112,7 @@ export default function Home() {
           <div><p className="mono text-silver eyebrow mb-6 rise">05 / Showcase</p><Split className="display d-lg">Selected projects</Split></div>
           <Link to="/quote" className="btn btn-ghost rise">Start yours →</Link>
         </div>
-        <p className="mono text-mute mb-10">Concept builds that show our range — from single-page to business-level.</p>
+        <p className="mono text-mute mb-10">Concept builds that show our range, from single-page to business-level.</p>
         <div className="grid md:grid-cols-2 gap-5" style={{ perspective: 1600 }}>
           {PROJECTS.map((p, i) => (
             <article key={p.n} className="card card-hover overflow-hidden rise" data-tilt>
@@ -128,7 +128,7 @@ export default function Home() {
           <div className="lg:col-span-5">
             <p className="mono text-silver eyebrow mb-6 rise">06 / Why DevHusTech</p>
             <Split className="display d-lg">Launch is the start, not the end.</Split>
-            <p className="mt-6 text-silver/85 max-w-md rise">Every website we build comes with maintenance included — updates, fixes and small changes, so your site keeps working long after go-live.</p>
+            <p className="mt-6 text-silver/85 max-w-md rise">Every website we build comes with maintenance included: updates, fixes and small changes, so your site keeps working long after go-live.</p>
           </div>
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
             {WHY.map(([n, d], i) => (
@@ -143,7 +143,7 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_120%,rgba(109,92,255,.35),transparent)]" />
           <Logo className="relative mx-auto w-36 md:w-40 mb-8 block" />
           <Split className="relative display d-lg max-w-[16ch] mx-auto">Have a website in mind? Let’s build it.</Split>
-          <p className="relative mt-5 text-silver/85 rise">Tell us about your project — we’ll reply with a clear scope and quote.</p>
+          <p className="relative mt-5 text-silver/85 rise">Tell us about your project and we’ll reply with a clear scope and quote.</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3 rise"><Link to="/quote" className="btn btn-grad btn-primary">Get a Quote →</Link><Link to="/contact" className="btn btn-ghost">Contact us</Link></div>
         </div>
       </section>

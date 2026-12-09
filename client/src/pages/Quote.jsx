@@ -7,6 +7,7 @@ import { useServices } from '../lib/services.jsx';
 import { submitQuote } from '../lib/api.js';
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry } from '../lib/countries.js';
 import { SITE } from '../config/site.js';
+import EmailLink from '../components/EmailLink.jsx';
 
 const BILLING_OPTIONS = [
   { id: 'monthly', label: 'Per month' },
@@ -78,7 +79,7 @@ export default function Quote() {
       setTimeout(() => document.getElementById('quote-done')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
     } catch (err) {
       if (err.details) setErrors(err.details);
-      setServerError(err.status === 429 ? 'Too many requests from your connection — please try again in a few minutes, or email us directly.' : err.message || 'Something went wrong. Please try again, or email us directly.');
+      setServerError(err.status === 429 ? 'Too many requests from your connection. Please try again in a few minutes, or email us directly.' : err.message || 'Something went wrong. Please try again, or email us directly.');
       setStatus('error');
     }
   };
@@ -92,7 +93,7 @@ export default function Quote() {
       <div className="lg:col-span-5">
         <p className="mono text-silver eyebrow mb-7 rise">Get a Quote</p>
         <Split as="h1" className="display d-xl">Tell us about your project.</Split>
-        <p className="mt-7 text-[16px] md:text-[17px] text-silver/90 rise">Share your details and what you need. We’ll reply with a clear scope, timeline and price — per month or one time.</p>
+        <p className="mt-7 text-[16px] md:text-[17px] text-silver/90 rise">Share your details and what you need. We’ll reply with a clear scope, timeline and price, per month or one time.</p>
         <ul className="mt-10 grid gap-3 text-silver/90 rise">
           <li className="flex gap-3"><span className="text-indigo">✓</span> Single-page, moderate or business-level websites</li>
           <li className="flex gap-3"><span className="text-indigo">✓</span> Revamps of existing websites</li>
@@ -101,7 +102,7 @@ export default function Quote() {
         </ul>
         <div className="mt-10 grid gap-2 text-silver rise">
           <p className="mono text-mute mb-1">Prefer to talk?</p>
-          <a href={`mailto:${SITE.email}`} className="hover:text-ink">{SITE.email}</a>
+          <EmailLink email={SITE.email} subject="Quote request" className="hover:text-ink" />
           <a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="hover:text-ink inline-flex items-center gap-2"><WaIcon /> {SITE.phoneDisplay} (WhatsApp)</a>
         </div>
       </div>
@@ -180,7 +181,7 @@ export default function Quote() {
 
             {status === 'error' && (
               <p className="rounded-2xl border border-[#ff6b6b]/50 bg-[#ff6b6b]/10 p-4 text-[14px]" role="alert">
-                {serverError} <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                {serverError} <EmailLink email={SITE.email} subject="Quote request" className="underline" />
               </p>
             )}
             <button className="btn btn-grad btn-primary justify-self-start disabled:opacity-60" disabled={status === 'sending'}>
@@ -191,7 +192,7 @@ export default function Quote() {
         ) : (
           <div id="quote-done" className="card p-6 md:p-10 route-fade" aria-live="polite">
             <Logo className="w-24 mb-6 block" />
-            <h2 className="display d-md">Thanks, {result.firstName} — we’ve got your request.</h2>
+            <h2 className="display d-md">Thanks, {result.firstName}. We’ve got your request.</h2>
             <p className="mt-3 text-silver/85">We’ll reply to <span className="text-ink">{result.email}</span> with a scope and price. Your reference is <span className="text-ink font-mono">{result.reference}</span>.</p>
             <dl className="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-[14px] bg-[var(--field)] border border-line rounded-2xl p-5">
               <div><dt className="mono text-mute">Phone</dt><dd className="mt-1">{result.dialCode} {result.phone}</dd></div>

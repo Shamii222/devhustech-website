@@ -3,6 +3,7 @@ import Split from '../components/Split.jsx';
 import Logo from '../components/Logo.jsx';
 import { WaIcon } from '../components/Footer.jsx';
 import { SITE } from '../config/site.js';
+import EmailLink from '../components/EmailLink.jsx';
 
 export default function Contact() {
   return (
@@ -10,11 +11,11 @@ export default function Contact() {
       <section className="px-5 md:px-10 pt-36 md:pt-40 pb-12 md:pb-16">
         <p className="mono text-silver eyebrow mb-7 rise">Contact</p>
         <Split as="h1" className="display d-xl max-w-[14ch]">Let’s talk about your website.</Split>
-        <p className="mt-7 text-[16px] md:text-[17px] text-silver/90 max-w-xl rise">Email us, call, or message us on WhatsApp — or send a quote request and we’ll come back with a scope and price.</p>
+        <p className="mt-7 text-[16px] md:text-[17px] text-silver/90 max-w-xl rise">Email us, call, or message us on WhatsApp, or send a quote request and we’ll come back with a scope and price.</p>
       </section>
       <section className="px-5 md:px-10 pb-24 grid lg:grid-cols-12 gap-5">
         <div className="lg:col-span-7 grid gap-4 content-start">
-          <a href={`mailto:${SITE.email}`} className="card card-hover p-7 md:p-8 flex flex-wrap items-center justify-between gap-5 rise">
+          <EmailLink email={SITE.email} subject="Website enquiry" className="card card-hover p-7 md:p-8 flex flex-wrap items-center justify-between gap-5 rise">
             <div className="flex items-center gap-5 min-w-0">
               <span className="w-14 h-14 shrink-0 rounded-2xl grid place-items-center text-white bg-gradient-to-br from-indigo to-blue">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M4 7l8 6 8-6" /></svg>
@@ -22,7 +23,7 @@ export default function Contact() {
               <div className="min-w-0"><p className="mono text-mute">Email</p><p className="font-display text-xl md:text-2xl mt-1 break-all">{SITE.email}</p></div>
             </div>
             <span className="text-silver">Write to us <span aria-hidden="true">↗</span></span>
-          </a>
+          </EmailLink>
 
           <div className="card p-7 md:p-8 rise">
             <div className="flex items-center gap-5">

@@ -17,7 +17,7 @@ export default function Services() {
       <section className="px-5 md:px-10 pt-36 md:pt-40 pb-12 md:pb-14">
         <p className="mono text-silver eyebrow mb-7 rise">Services</p>
         <Split as="h1" className="display d-xl max-w-[15ch]">Everything your website needs, in one place.</Split>
-        <p className="mt-7 text-[16px] md:text-[17px] text-silver/90 max-w-2xl rise">Pick the size of website that fits your goals, add hosting, backend or a domain if you need them, and let us handle maintenance. Pay per month or one time — your choice.</p>
+        <p className="mt-7 text-[16px] md:text-[17px] text-silver/90 max-w-2xl rise">Pick the size of website that fits your goals, add hosting, backend or a domain if you need them, and let us handle maintenance. Pay per month or one time, your choice.</p>
       </section>
 
       {/* sticky billing switch so prices can be compared while scrolling */}
@@ -51,7 +51,7 @@ export default function Services() {
 
       <section className="px-5 md:px-10 py-12 md:py-16">
         <p className="mono text-silver eyebrow mb-6 rise">Technologies</p>
-        <Split className="display d-lg max-w-[18ch]">Your stack, or ours — on demand.</Split>
+        <Split className="display d-lg max-w-[18ch]">Your stack or ours, on demand.</Split>
         <div className="mt-10 flex flex-wrap gap-2">
           {TECH.map((t) => <span key={t} className="tag !text-[12px] !px-4 !py-2">{t}</span>)}
           <span className="tag !text-[12px] !px-4 !py-2 !border-indigo/60 !text-ink">+ any framework on demand</span>
