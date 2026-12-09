@@ -26,6 +26,14 @@ const HALF_H = Math.tan(((FOV / 2) * Math.PI) / 180) * CAM_Z; // visible half-he
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+// hand the main thread back between setup steps so scrolling and CSS animations never stall
+const breathe = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 120 }) : setTimeout(r, 16)));
+const loaderDone = () => new Promise((r) => {
+  if (window.__dhtLoaderDone) return r();
+  window.addEventListener('dht-loader-done', () => r(), { once: true });
+  setTimeout(r, 2600); // safety net
+});
 
 export default function Logo3D({ active }) {
   const canvasRef = useRef(null);
@@ -38,8 +46,16 @@ export default function Logo3D({ active }) {
     const canvas = canvasRef.current;
 
     (async () => {
-      const THREE = await import('three');
-      const shape = await fetch(ASSET('logo-shape.json')).then((r) => r.json());
+      // download everything in parallel while the splash plays, but do no heavy work yet
+      const img = new Image();
+      img.src = ASSET('logo-mark.png');
+      const [THREE, shape] = await Promise.all([
+        import('three'),
+        fetch(ASSET('logo-shape.json')).then((r) => r.json()),
+        img.decode().catch(() => {}),
+      ]);
+      await loaderDone();
+      await breathe();
       if (disposed) return;
 
       let renderer;
@@ -69,10 +85,13 @@ export default function Logo3D({ active }) {
           panel(7, 1.4, 0xffffff, 2.4, [-3, 5, 4]); panel(2, 6, 0xffffff, 0.8, [-6, 0, 1]); panel(24, 12, 0xffffff, 0.7, [0, 0, 10]);
           panel(8, 8, 0x6d5cff, 2.6, [6, -3, 2]); panel(6, 6, 0x3b82f6, 2, [-2, 3, -6]); panel(4, 4, 0x6d5cff, 1.4, [0, -6, 0]);
         }
-        return new THREE.PMREMGenerator(renderer).fromScene(e, 0.02).texture;
+        const tex = pmrem.fromScene(e, 0.02).texture;
+        e.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
+        return tex;
       };
-      const envDark = makeEnv(false);
-      const envLight = makeEnv(true);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envs = {}; // built lazily: only the current theme's environment at startup
+      const envFor = (light) => (envs[light] ??= makeEnv(light));
 
       // exact logo: extrude the traced silhouette, put the original artwork on the front face
       const LW = shape.w, LH = shape.h;
@@ -80,39 +99,37 @@ export default function Logo3D({ active }) {
       const shapes = shape.shapes.map((o) => { const sh = new THREE.Shape(o.o.map(P)); o.h.forEach((h) => sh.holes.push(new THREE.Path(h.map(P)))); return sh; });
       const geo = new THREE.ExtrudeGeometry(shapes, { depth: 26, bevelEnabled: true, bevelThickness: 4, bevelSize: 1.6, bevelSegments: 5, curveSegments: 4 });
       geo.translate(0, 0, -13);
+      await breathe();
+      if (disposed) return;
 
-      // Crisp front-face artwork: draw the logo 3x larger with high-quality smoothing, keep only solid pixels,
-      // and bleed the edge colours outward so the extruded edge never samples the transparent background
-      // (that background mixing is what made the edges look soft and uneven).
+      // Crisp front-face artwork: keep only solid pixels, bleed the edge colours outward so the extruded edge never
+      // samples the transparent background (that is what made the edges look soft), then draw the crisp mark 3x on top.
+      // The bleed runs at 1x (9x fewer pixels than before), which removes the startup hitch.
       const TEX = 3;
       const texCanvas = document.createElement('canvas');
       texCanvas.width = LW * TEX; texCanvas.height = LH * TEX;
+      const core = document.createElement('canvas');
+      core.width = LW; core.height = LH;
+      const cg = core.getContext('2d', { willReadFrequently: true });
+      cg.drawImage(img, 0, 0, LW, LH);
+      const px = cg.getImageData(0, 0, LW, LH);
+      for (let i = 3; i < px.data.length; i += 4) px.data[i] = px.data[i] > 110 ? 255 : 0;
+      cg.putImageData(px, 0, 0);
+      const bleed = document.createElement('canvas');
+      bleed.width = LW; bleed.height = LH;
+      const bg = bleed.getContext('2d');
+      bg.drawImage(core, 0, 0);
+      bg.globalCompositeOperation = 'destination-over';
+      for (let r = 1; r <= 10; r++) for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; bg.drawImage(core, Math.cos(a) * r, Math.sin(a) * r); }
+      const g = texCanvas.getContext('2d');
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(bleed, 0, 0, texCanvas.width, texCanvas.height);
+      g.drawImage(core, 0, 0, texCanvas.width, texCanvas.height);
       const art = new THREE.CanvasTexture(texCanvas);
-      const img = new Image();
-      img.onload = () => {
-        const core = document.createElement('canvas');
-        core.width = img.naturalWidth; core.height = img.naturalHeight;
-        const cg = core.getContext('2d');
-        cg.drawImage(img, 0, 0);
-        const px = cg.getImageData(0, 0, core.width, core.height);
-        for (let i = 3; i < px.data.length; i += 4) px.data[i] = px.data[i] > 110 ? 255 : 0;
-        cg.putImageData(px, 0, 0);
-        const g = texCanvas.getContext('2d');
-        g.imageSmoothingEnabled = true;
-        g.imageSmoothingQuality = 'high';
-        g.drawImage(core, 0, 0, texCanvas.width, texCanvas.height);
-        g.globalCompositeOperation = 'destination-over';
-        for (let r = 1; r <= 10; r++) {
-          for (let k = 0; k < 12; k++) {
-            const a = (k / 12) * Math.PI * 2;
-            g.drawImage(core, Math.cos(a) * r * TEX, Math.sin(a) * r * TEX, texCanvas.width, texCanvas.height);
-          }
-        }
-        g.globalCompositeOperation = 'source-over';
-        art.needsUpdate = true;
-      };
-      img.src = ASSET('logo-mark.png');
       art.colorSpace = THREE.NoColorSpace;
+      await breathe();
+      if (disposed) return;
       art.anisotropy = 8;
 
       const front = new THREE.ShaderMaterial({
@@ -145,13 +162,19 @@ export default function Logo3D({ active }) {
       const p2 = new THREE.PointLight(0x3b82f6, 70, 40, 1.4); p2.position.set(-2.6, 1.6, -1.5); scene.add(p2);
 
       const isLight = () => document.documentElement.classList.contains('light');
-      const applyTheme = () => { scene.environment = isLight() ? envLight : envDark; };
+      const applyTheme = () => { scene.environment = envFor(isLight()); };
       applyTheme();
       window.addEventListener('dht-theme', applyTheme);
 
       const resize = () => { renderer.setSize(window.innerWidth, window.innerHeight, false); camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); };
       window.addEventListener('resize', resize);
       resize();
+
+      // compile shaders off the main thread where the browser supports it, then upload the texture once
+      try { await renderer.compileAsync(scene, camera); } catch { /* older browsers compile on first frame */ }
+      renderer.initTexture?.(art);
+      await breathe();
+      if (disposed) return;
 
       const mouse = new THREE.Vector2(), mSm = new THREE.Vector2();
       const onMove = (e) => { if (e.pointerType === 'mouse') mouse.set(e.clientX / window.innerWidth - 0.5, e.clientY / window.innerHeight - 0.5); };
@@ -161,6 +184,7 @@ export default function Logo3D({ active }) {
       const indigo = new THREE.Color(0x8b7dff);
       const cur = { x: 0, y: 0, s: 0, rx: 0, ry: 0, rz: 0, glass: 0 };
       let first = true;
+      let introAt = -1; // the mark eases in (scale + turn) the first time it is shown
       const clock = new THREE.Clock();
 
       // Where each slot is, as screen position + size, and the scroll position at which it is "on stage".
@@ -218,6 +242,8 @@ export default function Logo3D({ active }) {
           if (sy < -H * 0.5 || sy > H * 1.5) { canvas.style.visibility = 'hidden'; return; }
         }
         canvas.style.visibility = 'visible';
+        if (introAt < 0) { introAt = time; canvas.classList.add('ready'); }
+        const intro = reduce ? 1 : easeOut(Math.min(1, (time - introAt) / 1.2));
 
         const k = first ? 1 : Math.min(1, dt * (glide ? 7 : 9));
         cur.rx += (tg.rx - cur.rx) * k; cur.ry += (tg.ry - cur.ry) * k; cur.rz += (tg.rz - cur.rz) * k; cur.glass += (tg.glass - cur.glass) * k;
@@ -228,8 +254,8 @@ export default function Logo3D({ active }) {
         mSm.lerp(mouse, 0.06);
         const idle = reduce ? 0 : Math.sin(time * 0.6) * 0.05;
         group.position.set((cur.x - W / 2) / unit, -(cur.y - H / 2) / unit + idle * 0.5, 0);
-        group.rotation.set(cur.rx + mSm.y * 0.3, cur.ry + mSm.x * 0.5 + idle, cur.rz);
-        group.scale.setScalar(Math.max(0.0001, cur.s));
+        group.rotation.set(cur.rx + mSm.y * 0.3, cur.ry + mSm.x * 0.5 + idle - (1 - intro) * 0.9, cur.rz);
+        group.scale.setScalar(Math.max(0.0001, cur.s * (0.78 + 0.22 * intro)));
         front.uniforms.t.value = reduce ? 0 : time;
         front.uniforms.glass.value = cur.glass;
         side.transmission = cur.glass * 0.9;
@@ -242,7 +268,7 @@ export default function Logo3D({ active }) {
         window.removeEventListener('dht-theme', applyTheme);
         window.removeEventListener('resize', resize);
         window.removeEventListener('pointermove', onMove);
-        geo.dispose(); front.dispose(); side.dispose(); art.dispose(); renderer.dispose();
+        geo.dispose(); front.dispose(); side.dispose(); art.dispose(); Object.values(envs).forEach((t) => t.dispose()); pmrem.dispose(); renderer.dispose();
       };
     })().catch(() => { if (canvas) canvas.style.display = 'none'; });
 

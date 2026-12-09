@@ -6,7 +6,11 @@ export default function Loader() {
   const [gone, setGone] = useState(false);
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t = setTimeout(() => setGone(true), reduce ? 0 : 1400);
+    const t = setTimeout(() => {
+      setGone(true);
+      window.__dhtLoaderDone = true; // the 3D logo waits for this, so its setup never competes with the splash
+      window.dispatchEvent(new Event('dht-loader-done'));
+    }, reduce ? 0 : 1400);
     return () => clearTimeout(t);
   }, []);
   return (
