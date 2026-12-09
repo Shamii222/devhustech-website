@@ -52,7 +52,7 @@ router.get(
   '/',
   asyncHandler(async (_req, res) => {
     const services = await Service.find({ active: true }).sort({ order: 1, createdAt: 1 });
-    res.set('Cache-Control', 'public, max-age=60');
+    res.set('Cache-Control', 'no-store'); // edits from the admin dashboard show immediately
     res.json({ services });
   })
 );
