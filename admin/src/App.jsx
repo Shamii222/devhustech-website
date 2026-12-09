@@ -6,10 +6,11 @@ import { Spinner } from './components/ui.jsx';
 import Login from './pages/Login.jsx';
 import Overview from './pages/Overview.jsx';
 import Services from './pages/Services.jsx';
+import ProjectsPage from './pages/Projects.jsx';
 import QuotesPage from './pages/Quotes.jsx';
 import Settings from './pages/Settings.jsx';
 
-const PAGES = { '/': Overview, '/services': Services, '/quotes': QuotesPage, '/settings': Settings };
+const PAGES = { '/': Overview, '/services': Services, '/projects': ProjectsPage, '/quotes': QuotesPage, '/settings': Settings };
 
 export default function App() {
   const { admin, checking, path, go } = useApp();
