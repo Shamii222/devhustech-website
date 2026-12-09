@@ -35,7 +35,19 @@ npm run dev              # http://localhost:5000/api/health
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NAME` | First admin account (used by seed)         |
 | `SMTP_*`, `MAIL_FROM`, `QUOTE_NOTIFY_TO` | Optional: email a copy of each quote request (to info@devhustech.com) |
 
+## First start
+
+On every start the server checks the database: if there are no services yet it adds the starting set, and if the
+admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD` doesn't exist it creates it. Existing data is never changed, so
+`npm run seed` is optional.
+
 ## Deploy
+
+**Vercel (free, no card):** import the repo, set *Root Directory* to `server`, framework preset *Other*, add the
+environment variables, deploy. `api/index.js` + `vercel.json` run the Express app as a serverless function.
+
+**Hostinger (Business / Cloud plans):** Websites → Add website → Node.js web app → import the GitHub repo,
+root `server`, start command `npm start`, add the environment variables.
 
 Render / Railway: root directory `server`, build `npm install`, start `npm start`, add all variables, then run
 `npm run seed` once from the service shell. MongoDB Atlas: allow the host’s outbound IPs in *Network Access*.
