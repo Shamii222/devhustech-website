@@ -164,3 +164,7 @@ details[open] .plus { transform: rotate(45deg); }
 
 /* marquee words: extra room below the baseline so j / g / p / y are never clipped (gradient text paints only inside the box) */
 .marquee-word { display: inline-block; line-height: 1.18; padding: .04em .02em .14em; }
+
+/* loading placeholders for service cards */
+.skel { background: linear-gradient(90deg, var(--hover) 25%, rgba(127,127,160,.16) 50%, var(--hover) 75%); background-size: 200% 100%; animation: skel 1.3s ease-in-out infinite; }
+@keyframes skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
