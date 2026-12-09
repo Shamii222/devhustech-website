@@ -81,10 +81,37 @@ export default function Logo3D({ active }) {
       const geo = new THREE.ExtrudeGeometry(shapes, { depth: 26, bevelEnabled: true, bevelThickness: 4, bevelSize: 1.6, bevelSegments: 5, curveSegments: 4 });
       geo.translate(0, 0, -13);
 
+      // Crisp front-face artwork: draw the logo 3x larger with high-quality smoothing, keep only solid pixels,
+      // and bleed the edge colours outward so the extruded edge never samples the transparent background
+      // (that background mixing is what made the edges look soft and uneven).
+      const TEX = 3;
+      const texCanvas = document.createElement('canvas');
+      texCanvas.width = LW * TEX; texCanvas.height = LH * TEX;
+      const art = new THREE.CanvasTexture(texCanvas);
       const img = new Image();
+      img.onload = () => {
+        const core = document.createElement('canvas');
+        core.width = img.naturalWidth; core.height = img.naturalHeight;
+        const cg = core.getContext('2d');
+        cg.drawImage(img, 0, 0);
+        const px = cg.getImageData(0, 0, core.width, core.height);
+        for (let i = 3; i < px.data.length; i += 4) px.data[i] = px.data[i] > 110 ? 255 : 0;
+        cg.putImageData(px, 0, 0);
+        const g = texCanvas.getContext('2d');
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(core, 0, 0, texCanvas.width, texCanvas.height);
+        g.globalCompositeOperation = 'destination-over';
+        for (let r = 1; r <= 10; r++) {
+          for (let k = 0; k < 12; k++) {
+            const a = (k / 12) * Math.PI * 2;
+            g.drawImage(core, Math.cos(a) * r * TEX, Math.sin(a) * r * TEX, texCanvas.width, texCanvas.height);
+          }
+        }
+        g.globalCompositeOperation = 'source-over';
+        art.needsUpdate = true;
+      };
       img.src = ASSET('logo-mark.png');
-      const art = new THREE.Texture(img);
-      img.onload = () => { art.needsUpdate = true; };
       art.colorSpace = THREE.NoColorSpace;
       art.anisotropy = 8;
 

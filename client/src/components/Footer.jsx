@@ -2,6 +2,7 @@ import { Link } from '../lib/router.jsx';
 import { NAV, SITE } from '../config/site.js';
 import Logo from './Logo.jsx';
 import FitText from './FitText.jsx';
+import EmailLink from './EmailLink.jsx';
 
 export default function Footer() {
   return (
@@ -21,7 +22,7 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <p className="mono text-mute mb-4">Contact</p>
           <ul className="grid gap-2 text-silver">
-            <li><a href={`mailto:${SITE.email}`} className="hover:text-ink">{SITE.email}</a></li>
+            <li><EmailLink email={SITE.email} className="hover:text-ink" /></li>
             <li><a href={SITE.phoneHref} className="hover:text-ink">{SITE.phoneDisplay}</a></li>
             <li><a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="hover:text-ink inline-flex items-center gap-2"><WaIcon /> WhatsApp us</a></li>
           </ul>
