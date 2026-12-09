@@ -154,7 +154,7 @@ details[open] .plus { transform: rotate(45deg); }
 .field .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* footer word: sized by script to fill the full width */
-.fit-word { display: inline-block; white-space: nowrap; line-height: .78; letter-spacing: -.045em; text-transform: uppercase; font-weight: 500; text-align: center; }
+.fit-word { display: inline-block; white-space: nowrap; line-height: 1; padding: .06em 0 .02em; letter-spacing: -.045em; text-transform: uppercase; font-weight: 500; text-align: center; }
 
 /* small screens */
 @media (max-width: 640px) {

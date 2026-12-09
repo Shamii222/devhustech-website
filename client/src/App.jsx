@@ -15,11 +15,11 @@ import NotFound from './pages/NotFound.jsx';
 import { MOCK } from './lib/env.js';
 
 const ROUTES = {
-  '/': { el: Home, title: 'DevHusTech — Web Development Studio' },
-  '/about': { el: About, title: 'About — DevHusTech' },
-  '/services': { el: Services, title: 'Services & Pricing — DevHusTech' },
-  '/contact': { el: Contact, title: 'Contact — DevHusTech' },
-  '/quote': { el: Quote, title: 'Get a Quote — DevHusTech' },
+  '/': { el: Home, title: 'DevHusTech | Web Development Studio' },
+  '/about': { el: About, title: 'About | DevHusTech' },
+  '/services': { el: Services, title: 'Services & Pricing | DevHusTech' },
+  '/contact': { el: Contact, title: 'Contact | DevHusTech' },
+  '/quote': { el: Quote, title: 'Get a Quote | DevHusTech' },
 };
 
 export default function App() {
@@ -30,7 +30,7 @@ export default function App() {
   const Page = route?.el || NotFound;
 
   useEffect(() => {
-    document.title = route?.title || 'Page not found — DevHusTech';
+    document.title = route?.title || 'Page not found | DevHusTech';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [clean]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -62,7 +62,7 @@ export default function App() {
       </main>
       <Footer />
       {MOCK && (
-        <a href="./admin/index.html" className="fixed left-3 bottom-3 z-[60] glass rounded-full px-4 h-10 inline-flex items-center gap-2 text-[13px] text-silver hover:text-ink" title="Demo preview only — not part of the live website">
+        <a href="./admin/index.html" className="fixed left-3 bottom-3 z-[60] glass rounded-full px-4 h-10 inline-flex items-center gap-2 text-[13px] text-silver hover:text-ink" title="Demo preview only, not part of the live website">
           <span className="w-2 h-2 rounded-full bg-gradient-to-br from-indigo to-blue" />Admin demo
         </a>
       )}
