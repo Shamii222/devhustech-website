@@ -4,6 +4,7 @@ import Split from '../components/Split.jsx';
 import Logo from '../components/Logo.jsx';
 import BillingToggle from '../components/BillingToggle.jsx';
 import { ServiceTile } from '../components/ServiceCard.jsx';
+import ServiceSkeleton from '../components/ServiceSkeleton.jsx';
 import { useServices } from '../lib/services.jsx';
 import { PROCESS, PROJECTS, TECH, WHY } from '../data/content.js';
 import { MOCKS } from '../data/mocks.js';
@@ -39,7 +40,7 @@ function Marquee() {
 }
 
 export default function Home() {
-  const { services } = useServices();
+  const { services, loading } = useServices();
   const featured = services.filter((s) => s.showOnHome !== false).slice(0, 6);
 
   return (
@@ -92,7 +93,7 @@ export default function Home() {
           </div>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" style={{ perspective: 1400 }}>
-          {featured.map((s) => <ServiceTile key={s.id} s={s} />)}
+          {loading ? <ServiceSkeleton count={6} /> : featured.map((s) => <ServiceTile key={s.id} s={s} />)}
         </div>
       </section>
 

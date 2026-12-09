@@ -1,12 +1,13 @@
 import Split from '../components/Split.jsx';
 import BillingToggle from '../components/BillingToggle.jsx';
 import { ServiceCard } from '../components/ServiceCard.jsx';
+import ServiceSkeleton from '../components/ServiceSkeleton.jsx';
 import { useServices } from '../lib/services.jsx';
 import useReveal from '../lib/useReveal.js';
 import { FAQ, TECH } from '../data/content.js';
 
 export default function Services() {
-  const { services, billing } = useServices();
+  const { services, billing, loading } = useServices();
   const packages = services.filter((s) => s.category === 'package');
   const more = services.filter((s) => s.category !== 'package');
   useReveal(services, billing);
@@ -26,6 +27,13 @@ export default function Services() {
           <span className="mono text-mute hidden sm:inline">{billing === 'monthly' ? 'Monthly plans include hosting & care' : 'Pay once for the build'}</span>
         </div>
       </div>
+
+      {loading && (
+        <section className="px-5 md:px-10 pb-10" aria-busy="true" aria-label="Loading services and prices">
+          <p className="mono text-mute mb-5">Loading services & prices…</p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"><ServiceSkeleton count={3} tall /></div>
+        </section>
+      )}
 
       {packages.length > 0 && (
         <section className="px-5 md:px-10 pb-10">
