@@ -10,18 +10,19 @@ import { autoSeed } from './utils/autoSeed.js';
 import authRoutes from './routes/auth.js';
 import serviceRoutes from './routes/services.js';
 import quoteRoutes from './routes/quotes.js';
+import projectRoutes from './routes/projects.js';
 
 const app = express();
 app.set('trust proxy', 1); // correct client IPs behind Vercel / Render / Nginx (rate limiting)
 
 const origins = (process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-app.use(helmet());
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
     origin: (origin, cb) => (!origin || origins.length === 0 || origins.includes(origin) ? cb(null, true) : cb(new Error('Not allowed by CORS'))),
   })
 );
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json({ limit: '3mb' })); // project preview images are sent as data URLs
 
 app.get('/', (_req, res) => res.json({ name: 'DevHusTech API', health: '/api/health' }));
 
@@ -46,6 +47,7 @@ app.get('/api/health', (_req, res) => res.json({ ok: true, time: new Date().toIS
 app.use('/api/auth', authRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/quotes', quoteRoutes);
+app.use('/api/projects', projectRoutes);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
 // eslint-disable-next-line no-unused-vars
