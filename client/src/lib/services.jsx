@@ -17,9 +17,9 @@ export function ServicesProvider({ children }) {
     let live = true;
     const load = () => fetchServices().then((s) => { if (live) { setServices([...s].sort((a, b) => (a.order ?? 0) - (b.order ?? 0))); setLoading(false); } });
     load();
-    // demo preview: pick up edits made in the admin demo straight away
+    // pick up price/service edits made in the admin dashboard when the visitor comes back to the tab
     const onStorage = () => MOCK && load();
-    const onFocus = () => MOCK && load();
+    const onFocus = () => document.visibilityState !== 'hidden' && load();
     window.addEventListener('storage', onStorage);
     window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onFocus);
