@@ -7,8 +7,9 @@ import { MOCK } from './env.js';
 const Ctx = createContext(null);
 
 export function ServicesProvider({ children }) {
-  const [services, setServices] = useState(defaultServices);
-  const [loading, setLoading] = useState(true);
+  // Live site: start empty and show a loading state, so visitors never see placeholder prices.
+  const [services, setServices] = useState(() => (MOCK ? defaultServices : []));
+  const [loading, setLoading] = useState(!MOCK);
   const [billing, setBillingState] = useState(() => {
     try { return sessionStorage.getItem('dht-billing') || 'monthly'; } catch { return 'monthly'; }
   });
