@@ -4,20 +4,20 @@ export const PROCESS = [
   ['Design', 'Layouts and visual direction you approve before we code.'],
   ['Build', 'Responsive development on the right stack, tested on every screen.'],
   ['Launch', 'Domain, hosting and go-live handled with you.'],
-  ['Maintain', 'Updates, fixes and small changes — included.'],
+  ['Maintain', 'Updates, fixes and small changes, all included.'],
 ];
 
 export const WHY = [
   ['Maintenance included', 'Updates, security patches and small edits after launch.'],
   ['End-to-end', 'Design, development, hosting, backend and domain in one place.'],
-  ['Any size', 'From one page to a business platform — priced to the scope.'],
+  ['Any size', 'From one page to a business platform, priced to the scope.'],
   ['Your technology', 'We adapt to the framework or language you need.'],
 ];
 
 export const TECH = ['HTML & CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue', 'Angular', 'Tailwind CSS', 'Node.js', 'Express', 'PHP', 'Laravel', 'Python', 'Django', 'WordPress', 'Shopify', 'MySQL', 'PostgreSQL', 'MongoDB', 'Firebase', 'Three.js', 'REST APIs'];
 
 export const VALUES = [
-  ['Clarity', 'Plain language, clear scope and honest timelines — no surprises.'],
+  ['Clarity', 'Plain language, clear scope and honest timelines. No surprises.'],
   ['Craft', 'Clean, responsive code and design that represents your business properly.'],
   ['Care', 'Maintenance is part of every project. We stay with you after launch.'],
 ];
@@ -34,11 +34,11 @@ export const ABOUT_LIST = [
 ];
 
 export const FAQ = [
-  ['How much does a website cost?', 'Every service on this page shows its price per month or one time — use the switch at the top. For custom projects, send a quote request and we’ll reply with a clear price and timeline.'],
+  ['How much does a website cost?', 'Every service on this page shows its price per month or one time. Use the switch at the top. For custom projects, send a quote request and we’ll reply with a clear price and timeline.'],
   ['What’s the difference between per month and one time?', 'One time means you pay once for the build. Per month spreads the cost into a monthly plan that also covers hosting and care, so there’s no large upfront payment.'],
-  ['Is maintenance really included?', 'Yes. Every website comes with maintenance — updates, fixes and small changes after launch.'],
+  ['Is maintenance really included?', 'Yes. Every website comes with maintenance: updates, fixes and small changes after launch.'],
   ['Do I have to take hosting, backend or a domain from you?', 'No, they’re optional. We can set them up for you, or work with what you already have.'],
-  ['Can you redesign my existing website?', 'Yes — website revamps are one of our core services.'],
+  ['Can you redesign my existing website?', 'Yes, website revamps are one of our core services.'],
   ['Can you build with a specific framework?', 'Yes. Tell us the technology or framework you need and we’ll work on it.'],
 ];
 

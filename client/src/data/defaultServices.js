@@ -5,7 +5,7 @@ export default [
     "id": "default-1",
     "slug": "single-page-website",
     "category": "package",
-    "summary": "A fast, polished one-page site — ideal for a launch, a campaign, a personal brand or a small business that needs to look serious online.",
+    "summary": "A fast, polished one-page site, ideal for a launch, a campaign, a personal brand or a small business that needs to look serious online.",
     "description": "We design and build a single, beautifully structured page that tells your story from top to bottom: hero, services, proof, and a clear call to action. Responsive on every screen, tuned for speed and search, and connected to your contact channels.",
     "features": [
       "Custom design (no templates)",
@@ -79,7 +79,7 @@ export default [
     "id": "default-3",
     "slug": "business-website",
     "category": "package",
-    "summary": "A business-grade platform with custom features, user accounts, dashboards or e-commerce — built to scale with you.",
+    "summary": "A business-grade platform with custom features, user accounts, dashboards or e-commerce, built to scale with you.",
     "description": "For companies that need more than pages: client portals, online stores, booking systems, custom admin panels and API integrations. Architected for performance and security, with staging environments and documentation for your team.",
     "features": [
       "Custom features & dashboards",
@@ -116,7 +116,7 @@ export default [
     "id": "default-4",
     "slug": "website-revamp",
     "category": "service",
-    "summary": "Give your existing website a modern redesign, faster performance and cleaner code — without losing your content or rankings.",
+    "summary": "Give your existing website a modern redesign, faster performance and cleaner code, without losing your content or rankings.",
     "description": "We audit your current site, keep what works, and rebuild what does not: a fresh design, better structure, faster load times and preserved SEO with proper redirects.",
     "features": [
       "Full UX & performance audit",
@@ -152,7 +152,7 @@ export default [
     "id": "default-5",
     "slug": "hosting-domain-backend",
     "category": "service",
-    "summary": "Optional domain registration, secure hosting, business email, databases and backend APIs — managed for you.",
+    "summary": "Optional domain registration, secure hosting, business email, databases and backend APIs, managed for you.",
     "description": "We set up and manage the technical side: domain, SSL, hosting, email, backups, databases and server-side logic, so your site stays online, fast and secure.",
     "features": [
       "Domain & SSL setup",
@@ -188,7 +188,7 @@ export default [
     "id": "default-6",
     "slug": "custom-tech-on-demand",
     "category": "service",
-    "summary": "Need a specific framework or stack? React, Next.js, Laravel, WordPress, MERN and more — we work with the technology you need.",
+    "summary": "Need a specific framework or stack? React, Next.js, Laravel, WordPress, MERN and more. We work with the technology you need.",
     "description": "Tell us the stack you need and we will build in it, or extend an existing codebase. We are comfortable across modern front-end, back-end and CMS technologies.",
     "features": [
       "Any modern framework",
@@ -223,7 +223,7 @@ export default [
     "id": "default-7",
     "slug": "maintenance-support",
     "category": "service",
-    "summary": "Updates, backups, security monitoring and small changes — so your website keeps working long after launch.",
+    "summary": "Updates, backups, security monitoring and small changes, so your website keeps working long after launch.",
     "description": "Every project we build includes a maintenance period. After that, a monthly care plan keeps software updated, backups running, uptime monitored and small content changes done for you.",
     "features": [
       "Software & security updates",
