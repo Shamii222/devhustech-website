@@ -9,7 +9,7 @@ export function formatMoney(amount, currency = 'ZAR') {
   }
 }
 
-// → { state: 'price' | 'custom' | 'unavailable', text, prefix, suffix, note }
+// → { state: 'price' | 'custom' | 'unavailable', text, prefix, suffix, setup, note }
 export function priceFor(service, billing) {
   const p = service?.pricing?.[billing];
   if (!p || p.enabled === false) {
@@ -23,6 +23,7 @@ export function priceFor(service, billing) {
     prefix: p.from ? 'From' : '',
     text: formatMoney(Number(p.amount), service.currency || 'ZAR'),
     suffix: billing === 'monthly' ? '/ month' : 'once-off',
+    setup: billing === 'monthly' && p.setup !== null && p.setup !== undefined && p.setup !== '' ? formatMoney(Number(p.setup), service.currency || 'ZAR') : '',
     note: p.note,
   };
 }
