@@ -15,6 +15,7 @@ const priceSchema = new mongoose.Schema(
     enabled: { type: Boolean, default: true }, // offer this billing mode at all?
     amount: { type: Number, min: 0, default: null },
     from: { type: Boolean, default: false }, // show "From R 4 500"
+    setup: { type: Number, min: 0, default: null }, // once-off setup cost shown under a monthly price (null = not shown)
     note: { type: String, trim: true, maxlength: 80, default: '' }, // e.g. "billed monthly, cancel anytime"
   },
   { _id: false }
