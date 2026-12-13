@@ -4,13 +4,13 @@ import ServiceIcon, { ICONS } from './ServiceIcon.jsx';
 import { priceFor } from '../lib/price.js';
 
 const CURRENCIES = ['ZAR', 'USD', 'EUR', 'GBP', 'AED'];
-const blankPrice = { enabled: true, amount: null, from: false, note: '' };
+const blankPrice = { enabled: true, amount: null, from: false, setup: null, note: '' };
 export const blankService = {
   title: '', slug: '', category: 'service', icon: 'page', summary: '', description: '', features: [], tag: '', badge: '',
   currency: 'ZAR', pricing: { monthly: { ...blankPrice }, oneTime: { ...blankPrice } }, highlighted: false, showOnHome: true, active: true,
 };
 
-function PriceBlock({ title, value, onChange, currency }) {
+function PriceBlock({ title, value, onChange, currency, monthly }) {
   const set = (k, v) => onChange({ ...value, [k]: v });
   return (
     <div className={`rounded-2xl border border-line p-4 grid gap-4 ${value.enabled ? '' : 'opacity-70'}`}>
@@ -26,7 +26,14 @@ function PriceBlock({ title, value, onChange, currency }) {
             <p className="hint">Leave empty to show “Custom quote”.</p>
           </div>
           <label className="flex items-center justify-between gap-3 text-[14px]">Show as “From …” <Switch checked={value.from} onChange={(v) => set('from', v)} label="Show as from" /></label>
-          <div className="field"><label>Small note (optional)</label><input maxLength={80} value={value.note || ''} onChange={(e) => set('note', e.target.value)} /></div>
+          {monthly && (
+            <div className="field">
+              <label>Setup cost ({currency}, optional)</label>
+              <input type="number" min="0" step="1" inputMode="decimal" value={value.setup ?? ''} onChange={(e) => set('setup', e.target.value === '' ? null : Number(e.target.value))} />
+              <p className="hint">Once-off fee shown in bold under the monthly price. Leave empty to hide it.</p>
+            </div>
+          )}
+          <div className="field"><label>Small note (optional)</label><input maxLength={80} value={value.note || ''} onChange={(e) => set('note', e.target.value)} /><p className="hint">{monthly ? 'Shown under the setup cost, e.g. “Includes hosting & care”.' : 'Shown under the price.'}</p></div>
         </>
       )}
     </div>
@@ -56,7 +63,8 @@ function Preview({ s }) {
           {p.state === 'price' ? (
             <>{p.prefix && <span className="mono text-mute block mb-1">{p.prefix}</span>}<span className="price text-3xl">{p.text}</span> <span className="text-silver text-[13px]">{p.suffix}</span></>
           ) : <span className="price text-2xl">{p.text}</span>}
-          {p.note && <span className="block text-[12.5px] text-mute mt-1.5">{p.note}</span>}
+          {p.setup && <span className="block text-[18px] font-bold mt-1.5">Setup cost: {p.setup}</span>}
+          {p.note && <span className="block text-[12.5px] text-mute mt-1">{p.note}</span>}
         </div>
         {s.features.length > 0 && <ul className="mt-4 grid gap-1.5 text-[13.5px]">{s.features.map((f, i) => <li key={i}><span className="text-indigo">✓</span> {f}</li>)}</ul>}
       </div>
@@ -134,7 +142,7 @@ export default function ServiceEditor({ initial, onSave, onCancel }) {
             <div className="field !mb-0"><select className="inp !py-2 !w-auto" value={s.currency} onChange={set('currency')} aria-label="Currency">{CURRENCIES.map((c) => <option key={c}>{c}</option>)}</select></div>
           </div>
           <div className="grid md:grid-cols-2 gap-4">
-            <PriceBlock title="Per month" value={s.pricing.monthly} onChange={setPrice('monthly')} currency={s.currency} />
+            <PriceBlock title="Per month" value={s.pricing.monthly} onChange={setPrice('monthly')} currency={s.currency} monthly />
             <PriceBlock title="One time" value={s.pricing.oneTime} onChange={setPrice('oneTime')} currency={s.currency} />
           </div>
         </section>
