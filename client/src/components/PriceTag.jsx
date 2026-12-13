@@ -19,7 +19,8 @@ export default function PriceTag({ service, billing, size = 'lg' }) {
           <span className={`price ${big}`}>{p.text}</span>
         </>
       )}
-      {p.note && <span className="block text-[13px] text-mute mt-2">{p.note}</span>}
+      {p.setup && <span className="block text-[18px] font-bold text-ink mt-2">Setup cost: {p.setup}</span>}
+      {p.note && <span className={`block text-[13px] text-mute ${p.setup ? 'mt-1' : 'mt-2'}`}>{p.note}</span>}
     </div>
   );
 }
