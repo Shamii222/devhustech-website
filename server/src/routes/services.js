@@ -34,6 +34,7 @@ function pick(body, existing) {
       enabled: bool(p.enabled, old.enabled ?? true),
       amount: p.amount !== undefined ? num(p.amount) : old.amount ?? null,
       from: bool(p.from, old.from ?? false),
+      setup: p.setup !== undefined ? num(p.setup) : old.setup ?? null,
       note: p.note !== undefined ? str(p.note, 80) : old.note ?? '',
     });
     out.pricing = { monthly: price(body.pricing.monthly, prev.monthly), oneTime: price(body.pricing.oneTime, prev.oneTime) };
