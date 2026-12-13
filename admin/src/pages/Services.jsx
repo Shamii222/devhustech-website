@@ -12,6 +12,7 @@ const PriceCell = ({ s, billing, label }) => {
     <div className="min-w-[110px]">
       <p className="text-[11.5px] text-mute">{label}</p>
       <p className={`text-[14px] ${p.state === 'unavailable' ? 'text-mute' : ''}`}>{p.state === 'price' ? `${p.prefix ? 'from ' : ''}${p.text}` : p.state === 'custom' ? 'Custom quote' : '—'}</p>
+      {p.setup && <p className="text-[11.5px] text-mute">+ {p.setup} setup</p>}
     </div>
   );
 };
