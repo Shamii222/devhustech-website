@@ -22,8 +22,8 @@ function Unit({ value, label }) {
 
 const fmtLaunch = (t) => {
   try {
-    return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(t)) + ' (PKT)';
-  } catch { return new Date(t).toUTCString(); }
+    return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(t)).replace(/\b(am|pm)\b/, (m) => m.toUpperCase());
+  } catch { return new Date(t).toString(); }
 };
 
 // Blurs and locks the whole website behind a countdown until the launch time set in the admin dashboard.
