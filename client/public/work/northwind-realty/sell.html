@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free home valuation · Northwind Realty</title>
+<meta name="description" content="Get an instant online estimate and book a free valuation visit. Concept property portal designed and built by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="sell">
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">Home</a> / <span>Sell</span></nav>
+  <div class="pagehead"><span class="eyebrow">Selling your home</span><h1>What is your home worth?</h1><p>Answer four quick questions for an instant estimate, then book a free visit for an exact price.</p></div>
+  <div class="sellgrid">
+    <div class="valbox" id="val">
+      <div class="vprog"><i></i><i></i><i></i><i></i></div>
+      <div class="vstep"><h3>Where is it?</h3><p>We use local sales data for your area.</p>
+        <div class="f"><label>Street address</label><input id="v-addr" required placeholder="e.g. 14 Willow Lane"></div>
+        <div class="f"><label>Neighbourhood</label><select id="v-city" required></select></div>
+        <div class="vnav"><span></span><button class="btn btn-n" type="button" data-vnext>Next →</button></div></div>
+      <div class="vstep"><h3>What type of home?</h3><p>Pick the closest match.</p>
+        <div class="vopts"><button type="button" data-set="type:Villa">Villa<small>Detached, large plot</small></button><button type="button" data-set="type:House">House<small>Detached or semi</small></button><button type="button" data-set="type:Townhouse">Townhouse<small>Terraced, 2–3 floors</small></button><button type="button" data-set="type:Apartment">Apartment<small>Flat or loft</small></button></div>
+        <div class="vnav"><button class="btn btn-o" type="button" data-vback>← Back</button><button class="btn btn-n" type="button" data-vnext>Next →</button></div></div>
+      <div class="vstep"><h3>Size and condition</h3><p>A rough idea is fine.</p>
+        <div class="f"><label>Bedrooms</label><select id="v-beds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="f"><label>Size (sq ft)</label><input id="v-size" type="number" min="300" max="20000" value="1800" required></div>
+        <label style="font-size:12.5px;color:var(--mute);font-weight:500">Condition</label>
+        <div class="vopts" style="grid-template-columns:repeat(3,1fr);margin-top:6px"><button type="button" data-set="cond:New">Like new</button><button type="button" data-set="cond:Good" class="on">Good</button><button type="button" data-set="cond:Needs">Needs work</button></div>
+        <div class="vnav"><button class="btn btn-o" type="button" data-vback>← Back</button><button class="btn btn-a" type="button" data-vnext>See my estimate →</button></div></div>
+      <div class="vstep"><div id="v-res"></div>
+        <h3 style="font-size:24px;margin-top:24px">Book a free valuation visit</h3>
+        <form id="v-book"><div class="f"><label>Name</label><input required></div><div class="f"><label>Phone</label><input type="tel" required></div><div class="f"><label>Best time</label><select><option>Weekday morning</option><option>Weekday afternoon</option><option>Saturday</option></select></div><button class="btn btn-n" style="width:100%">Book free visit</button></form>
+        <div class="vnav"><button class="btn btn-o" type="button" data-vback>← Change answers</button><span></span></div></div>
+    </div>
+    <div>
+      <div class="steps3">
+        <div><b>1</b><div><h4>Instant estimate</h4><p>Based on recent prices per sq ft in your neighbourhood.</p></div></div>
+        <div><b>2</b><div><h4>Free visit</h4><p>A local valuer walks through your home and gives an exact price.</p></div></div>
+        <div><b>3</b><div><h4>Listed in 48 hours</h4><p>Pro photos, a listing page and viewings booked online.</p></div></div>
+        <div><b>4</b><div><h4>Sold with care</h4><p>One agent from first call to keys, with weekly updates.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
