@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSettings } from '../lib/settings.jsx';
 import { SITE } from '../config/site.js';
-import { ASSET } from '../lib/env.js';
+import Logo from './Logo.jsx';
 import { IgIcon, LiIcon, WaIcon } from './Footer.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -64,7 +64,7 @@ export default function LaunchGate() {
   return (
     <div className={`launch-gate ${opening ? 'opening' : ''}`} role="dialog" aria-modal="true" aria-label="Website launching soon">
       <div className="launch-inner">
-        <img src={ASSET('logo-mark.png')} alt="DevHusTech" className="launch-logo" />
+        <Logo className="launch-logo block" />
         <p className="mono text-silver mt-6 inline-flex items-center gap-2"><span className="live-dot" />{opening ? 'We are live' : 'Launching soon'}</p>
         <h1 className="font-display text-[34px] sm:text-[52px] leading-[1.05] tracking-tight mt-4 grad-text">{opening ? 'Welcome to DevHusTech' : settings.launch.title}</h1>
         {!opening && settings.launch.message && <p className="text-silver mt-4 max-w-xl mx-auto text-[15.5px] sm:text-[17px] leading-relaxed">{settings.launch.message}</p>}
