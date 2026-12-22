@@ -7,7 +7,8 @@ import { loadDemo } from './demoStore.js';
 export const DEFAULT_SETTINGS = {
   launch: {
     enabled: true,
-    at: '2026-12-24T19:00:00.000Z', // 25 Dec 2026, 12:00 AM Pakistan time
+    at: '2026-12-25T10:00:00.000Z', // 25 Dec 2026, 12:00 PM South Africa time
+    tz: 'Africa/Johannesburg',
     title: 'Something big is opening',
     message: 'A new web studio for websites of every level, with our biggest offer ever.',
   },
@@ -50,18 +51,8 @@ async function fetchSettings() {
   return merge(settings);
 }
 
-// The admin sets the launch as a wall-clock time (e.g. 25 Dec, 12:00 AM). Every visitor gets that same wall-clock
-// time in their own time zone, so the site opens at midnight in each country, not at one global instant.
-const ADMIN_TZ = 'Asia/Karachi';
-function localLaunch(iso) {
-  const abs = new Date(iso).getTime();
-  try {
-    const f = new Intl.DateTimeFormat('en-US', { timeZone: ADMIN_TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-    const p = Object.fromEntries(f.formatToParts(new Date(abs)).map((x) => [x.type, x.value]));
-    const t = new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute).getTime();
-    return Number.isFinite(t) ? t : abs;
-  } catch { return abs; }
-}
+// The launch is one fixed moment for everyone (set by the admin in a chosen time zone, stored in UTC).
+const launchTime = (iso) => new Date(iso).getTime();
 
 const Ctx = createContext(null);
 
@@ -98,7 +89,7 @@ export function SettingsProvider({ children }) {
 
   const value = useMemo(() => {
     const t = now + offset;
-    const launchAt = localLaunch(settings.launch.at);
+    const launchAt = launchTime(settings.launch.at);
     const locked = !!settings.launch.enabled && !settings.preview && Number.isFinite(launchAt) && t < launchAt;
     const p = settings.promo;
     const ended = p.endsAt && t > new Date(p.endsAt).getTime();
