@@ -54,6 +54,11 @@ router.put(
     if (launch) {
       if (launch.enabled !== undefined) s.launch.enabled = bool(launch.enabled);
       if (launch.at !== undefined) s.launch.at = date(launch.at, 'Launch time') || s.launch.at;
+      if (launch.tz !== undefined) {
+        const tz = str(launch.tz, 60);
+        try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); } catch { throw new HttpError(400, 'Unknown time zone'); }
+        s.launch.tz = tz;
+      }
       if (launch.title !== undefined) s.launch.title = str(launch.title, 80);
       if (launch.message !== undefined) s.launch.message = str(launch.message, 240);
       if (launch.newPreviewKey) s.launch.previewKey = Math.random().toString(36).slice(2, 12);
