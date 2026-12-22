@@ -80,7 +80,7 @@ export default function LaunchGate() {
               <span className="cd-sep">:</span>
               <Unit value={pad(left.s)} label="Seconds" />
             </div>
-            <p className="mono text-mute mt-6">Opens {fmtLaunch(launchAt)}</p>
+            <p className="mono text-mute mt-6">Opens {fmtLaunch(launchAt)} (your time)</p>
             {offerLive && pct > 0 && (
               <p className="launch-offer mt-6"><span>Opening offer</span><b>{pct}% OFF</b><span>{settings.promo.title}</span></p>
             )}
