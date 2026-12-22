@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saffron Table · Modern fire-led dining</title>
+<meta name="description" content="Saffron Table: a modern restaurant cooked over fire. Concept restaurant website designed and built by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a08;--bg2:#14110d;--card:#1a1611;--gold:#d6a24a;--gold2:#f1c97a;--text:#efe6d6;--mute:#a39783;--line:rgba(214,162,74,.18);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+.kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.ribbon{position:relative;z-index:60;background:#000;color:#9d9282;font-size:12.5px;text-align:center;padding:8px 14px}
+.ribbon a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:2px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;transition:all .35s}
+.btn-gold{background:var(--gold);color:#140f08}.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(239,230,214,.35)}.btn-line:hover{border-color:var(--gold);color:var(--gold2)}
+/* nav */
+.nav{position:fixed;left:0;right:0;top:34px;z-index:50;transition:all .4s}
+.nav.solid{top:0;background:rgba(12,10,8,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:80px;gap:30px}
+.brand{font-family:var(--serif);font-size:28px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-style:normal;color:var(--gold);font-size:15px}
+.links{display:flex;gap:30px;margin-left:auto;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cfc4b2}
+.links a:hover{color:var(--gold2)}
+.nav .btn{height:44px;padding:0 20px;font-size:12px}
+/* hero */
+.hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:-6% 0 0;background:url(https://images.unsplash.com/photo-1663530761401-15eefb544889?w=2000&q=80&auto=format&fit=crop) center/cover;transform:scale(1.12);animation:zoom 14s ease-out forwards;will-change:transform}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.55),rgba(12,10,8,.15) 35%,rgba(12,10,8,.92) 88%),radial-gradient(70% 60% at 20% 80%,rgba(12,10,8,.8),transparent)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:90px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.92;margin:20px 0 26px;max-width:900px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{max-width:520px;color:#d4c9b6;font-size:18px}
+.hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.hero-meta{position:absolute;right:40px;bottom:90px;z-index:2;text-align:right;font-size:13px;color:var(--mute);letter-spacing:.08em}
+.hero-meta b{display:block;color:var(--text);font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:0}
+.scroll{position:absolute;left:50%;bottom:24px;z-index:2;width:1px;height:54px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* sections */
+section{position:relative}
+.pad{padding:130px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story h2,.sec-title{font-size:clamp(40px,5vw,72px);line-height:1;margin:18px 0 26px;font-weight:400}
+.story h2 em,.sec-title em{color:var(--gold2);font-style:italic}
+.story p{color:var(--mute);font-size:17px;margin-bottom:18px}
+.sign{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--gold2);margin-top:20px}
+.story-media{position:relative;height:620px}
+.story-media img{position:absolute;object-fit:cover}
+.story-media .a{left:0;top:0;width:68%;height:80%}
+.story-media .b{right:0;bottom:0;width:50%;height:52%;border:10px solid var(--bg)}
+.badge-round{position:absolute;left:58%;top:6%;width:120px;height:120px;border-radius:50%;background:var(--gold);color:#140f08;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:18px;line-height:1.1;animation:spin 18s linear infinite;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line)}
+.stats div{padding:24px 0}
+.stats b{font-family:var(--serif);font-size:42px;font-weight:500;color:var(--gold2);display:block;line-height:1}
+.stats span{font-size:13px;color:var(--mute);letter-spacing:.06em}
+/* signature */
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px}
+.dish{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.dish img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:brightness(.8)}
+.dish:hover img{transform:scale(1.08);filter:brightness(.95)}
+.dish::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.85))}
+.dish div{position:absolute;left:26px;right:26px;bottom:26px;z-index:2}
+.dish h3{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.05}
+.dish p{color:#cfc4b2;font-size:14px;margin-top:6px;max-height:0;opacity:0;overflow:hidden;transition:all .6s}
+.dish:hover p{max-height:80px;opacity:1}
+.dish .price{position:absolute;top:22px;right:22px;z-index:2;font-family:var(--serif);font-size:22px;color:var(--gold2)}
+/* menu */
+.menu{background:var(--bg2)}
+.menu-head{text-align:center;max-width:640px;margin:0 auto}
+.tabs{display:flex;justify-content:center;gap:8px;margin:44px 0 50px;flex-wrap:wrap}
+.tab{height:44px;padding:0 22px;border:1px solid var(--line);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);transition:all .3s}
+.tab:hover{color:var(--text)}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#140f08}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 70px}
+.mi{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:22px 0;border-bottom:1px dashed var(--line);opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.mi h4{font-family:var(--serif);font-size:25px;font-weight:500;display:flex;align-items:center;gap:10px}
+.mi h4 small{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);padding:2px 7px;border-radius:99px}
+.mi b{font-family:var(--serif);font-size:24px;color:var(--gold2);font-weight:500}
+.mi p{grid-column:1/-1;color:var(--mute);font-size:14.5px}
+.menu-note{text-align:center;margin-top:40px;color:var(--mute);font-size:14px}
+/* tasting */
+.tasting{background:linear-gradient(rgba(12,10,8,.72),rgba(12,10,8,.85)),url(https://images.unsplash.com/photo-1775513153018-0c7ac7899751?w=2000&q=75&auto=format&fit=crop) center/cover fixed}
+.tasting .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.course{display:flex;gap:22px;padding:18px 0;border-bottom:1px solid var(--line)}
+.course span{font-family:var(--serif);font-size:20px;color:var(--gold);width:34px}
+.course b{font-family:var(--serif);font-size:24px;font-weight:500;display:block}
+.course small{color:var(--mute);font-size:14px}
+.price-tag{font-family:var(--serif);font-size:64px;color:var(--gold2);line-height:1;margin:20px 0 6px}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px;margin-top:60px}
+.gallery img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:opacity .4s,transform .8s;filter:saturate(.95)}
+.gallery img:hover{opacity:.85}
+.g1{grid-column:span 2;grid-row:span 2}.g4{grid-row:span 2}.g6{grid-column:span 2}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:90;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:30px}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox img{max-height:88vh;max-width:92vw;transform:scale(.96);transition:transform .5s}
+.lightbox.on img{transform:none}
+/* reserve */
+.reserve{display:grid;grid-template-columns:1fr 1.1fr;gap:0;background:var(--card);border:1px solid var(--line);margin-top:10px}
+.reserve-img{background:url(https://images.unsplash.com/photo-1709548145082-04d0cde481d4?w=1200&q=75&auto=format&fit=crop) center/cover;min-height:640px;position:relative}
+.reserve-img div{position:absolute;left:30px;bottom:30px;right:30px;background:rgba(12,10,8,.8);backdrop-filter:blur(8px);padding:24px;border:1px solid var(--line)}
+.reserve-img h4{font-family:var(--serif);font-size:26px;font-weight:500}
+.reserve-img p{color:var(--mute);font-size:14px}
+.reserve form{padding:60px 56px}
+.reserve form h2{font-size:52px;line-height:1;margin:14px 0 30px;font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.f label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.f input,.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid rgba(239,230,214,.22);color:var(--text);font:inherit;padding:10px 0;outline:0;transition:border-color .3s;color-scheme:dark}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold)}
+.f select option{background:var(--card)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{height:38px;padding:0 14px;border:1px solid var(--line);font-size:13px;color:#cfc4b2;transition:all .25s}
+.slot:hover{border-color:var(--gold)}
+.slot.on{background:var(--gold);color:#140f08;border-color:var(--gold)}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.err{color:#e88a6e;font-size:13px;min-height:20px;margin-top:4px}
+/* info */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center;padding:90px 0;border-top:1px solid var(--line)}
+.info h5{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
+.info p{color:#cfc4b2;font-family:var(--serif);font-size:22px;line-height:1.4}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--gold2)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .4s;padding:20px}
+.modal.on{opacity:1;pointer-events:auto}
+.modal-card{background:var(--card);border:1px solid var(--gold);max-width:480px;width:100%;padding:50px 40px;text-align:center;transform:translateY(20px);transition:transform .5s}
+.modal.on .modal-card{transform:none}
+.modal-card h3{font-family:var(--serif);font-size:44px;font-weight:400;margin:14px 0}
+.modal-card p{color:var(--mute)}
+.ticket{border:1px dashed var(--line);margin:26px 0;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ticket small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.ticket b{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--gold2)}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}
+@media(max-width:960px){.links{display:none}.split,.tasting .wrap,.reserve{grid-template-columns:1fr;gap:50px}.dishes{grid-template-columns:1fr}.menu-list{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.story-media{height:460px}.reserve-img{min-height:360px}.reserve form{padding:40px 26px}.info{grid-template-columns:1fr}.hero-meta{display:none}.tasting{background-attachment:scroll}.pad{padding:90px 0}}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.nav .btn{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Concept project · Designed &amp; built by <a href="https://devhustech.vercel.app" target="_blank" rel="noopener">DevHusTech</a> · Demo restaurant, reservations are not sent</div>
+<nav class="nav"><div class="wrap">
+  <a href="#" class="brand"><i>✦</i>Saffron Table</a>
+  <div class="links"><a href="#story">Story</a><a href="#menu">Menu</a><a href="#tasting">Tasting</a><a href="#gallery">Gallery</a></div>
+  <a class="btn btn-gold" href="#reserve">Book a table</a>
+</div></nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <span class="kicker">Modern fire-led kitchen · Est. 2019</span>
+    <h1>Cooked over <em>flame</em>,<br>served with soul.</h1>
+    <p>Seasonal produce, open fire and a wine list worth lingering over. Dinner Tuesday to Sunday, from 6 pm.</p>
+    <div class="hero-cta"><a class="btn btn-gold" href="#reserve">Reserve a table</a><a class="btn btn-line" href="#menu">View the menu</a></div>
+  </div>
+  <div class="hero-meta"><b>Tonight</b>6:00 pm – 11:30 pm · Tables available</div>
+  <div class="scroll"></div>
+</header>
+
+<section class="pad story" id="story">
+  <div class="wrap split">
+    <div class="story-media rv">
+      <img class="a" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1100&q=75&auto=format&fit=crop" alt="Dining room" loading="lazy">
+      <img class="b" src="https://images.unsplash.com/photo-1676471932681-45fa972d848a?w=800&q=75&auto=format&fit=crop" alt="Chef finishing a plate" loading="lazy">
+      <div class="badge-round">Fire ·<br>Craft ·<br>Season</div>
+    </div>
+    <div class="rv d1">
+      <span class="kicker">Our story</span>
+      <h2 class="serif">A kitchen built around <em>one fire</em>.</h2>
+      <p>Saffron Table started with a single wood-fired hearth and a simple idea: cook the best of the season, gently, with smoke and patience.</p>
+      <p>Every plate is finished at the pass by our chefs. Bread is baked at noon. The menu changes when the market does.</p>
+      <div class="sign">— Chef Amaya Laurent</div>
+      <div class="stats"><div><b class="count" data-to="38">0</b><span>covers a night</span></div><div><b class="count" data-to="120">0</b><span>wines by the bottle</span></div><div><b class="count" data-to="7">0</b><span>course tasting</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv" style="display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap"><div><span class="kicker">Signature plates</span><h2 class="sec-title serif">From the <em>hearth</em></h2></div><p style="color:var(--mute);max-width:380px">Three dishes guests come back for. Hover to see what's on the plate.</p></div>
+    <div class="dishes">
+      <article class="dish rv"><span class="price">$42</span><img src="https://images.unsplash.com/photo-1676471926534-d5c9771909fa?w=900&q=75&auto=format&fit=crop" alt="Fire-roasted sea bass" loading="lazy"><div><h3>Fire-roasted sea bass</h3><p>Charred leek, brown butter, saffron beurre blanc and crispy capers.</p></div></article>
+      <article class="dish rv d1"><span class="price">$58</span><img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=900&q=75&auto=format&fit=crop" alt="Ember-aged ribeye" loading="lazy"><div><h3>Ember-aged ribeye</h3><p>45-day dry-aged beef, smoked bone marrow jus, roasted shallots.</p></div></article>
+      <article class="dish rv d2"><span class="price">$18</span><img src="https://images.unsplash.com/photo-1703849133132-98c23595b981?w=900&q=75&auto=format&fit=crop" alt="Burnt honey tart" loading="lazy"><div><h3>Burnt honey &amp; fig</h3><p>Fig leaf ice cream, honeycomb, toasted almond crumble.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="pad menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head rv"><span class="kicker">The menu</span><h2 class="sec-title serif">Seasonal <em>à la carte</em></h2><p style="color:var(--mute)">Everything is made in-house. Tell us about allergies and we will adapt.</p></div>
+    <div class="tabs" role="tablist"><button class="tab on" data-tab="starters">Starters</button><button class="tab" data-tab="mains">Mains</button><button class="tab" data-tab="desserts">Desserts</button><button class="tab" data-tab="drinks">Drinks</button></div>
+    <div class="menu-list"></div>
+    <p class="menu-note">V vegetarian · GF gluten free · Menu changes weekly</p>
+  </div>
+</section>
+
+<section class="pad tasting" id="tasting">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker">Chef's tasting</span>
+      <h2 class="sec-title serif">Seven courses,<br><em>one evening</em>.</h2>
+      <p style="color:#cfc4b2;max-width:440px">Let the kitchen cook for you. A journey through the season, paired with wines chosen by our sommelier.</p>
+      <div class="price-tag">$115</div><p style="color:var(--mute);font-size:14px">per guest · wine pairing +$75</p>
+      <a class="btn btn-gold" href="#reserve" style="margin-top:28px" data-pick="tasting">Book the tasting</a>
+    </div>
+    <div class="rv d1">
+      <div class="course"><span>I</span><div><b>Oyster, smoked butter</b><small>Champagne mignonette</small></div></div>
+      <div class="course"><span>II</span><div><b>Garden tomatoes</b><small>Whey, basil oil, burnt bread</small></div></div>
+      <div class="course"><span>III</span><div><b>Hand-cut tagliatelle</b><small>Black truffle, aged parmesan</small></div></div>
+      <div class="course"><span>IV</span><div><b>Sea bass from the fire</b><small>Saffron beurre blanc</small></div></div>
+      <div class="course"><span>V</span><div><b>Ember-aged beef</b><small>Bone marrow, shallot</small></div></div>
+      <div class="course"><span>VI</span><div><b>Cheese from the trolley</b><small>Quince, oat crackers</small></div></div>
+      <div class="course"><span>VII</span><div><b>Burnt honey &amp; fig</b><small>Fig leaf ice cream</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="gallery">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><span class="kicker">Inside Saffron</span><h2 class="sec-title serif">Moments at the <em>table</em></h2></div>
+    <div class="gallery rv">
+      <img class="g1" src="https://images.unsplash.com/photo-1731941465921-eb4285693713?w=1000&q=75&auto=format&fit=crop" alt="Table set with wine" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1689672235501-6dc1e56d454c?w=600&q=75&auto=format&fit=crop" alt="Plate with wine" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1616671276441-2f2c277b8bf9?w=600&q=75&auto=format&fit=crop" alt="Green plate" loading="lazy">
+      <img class="g4" src="https://images.unsplash.com/photo-1531973968078-9bb02785f13d?w=700&q=75&auto=format&fit=crop" alt="Bar" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1775497950071-965cf9e20b2f?w=600&q=75&auto=format&fit=crop" alt="Chef garnishing" loading="lazy">
+      <img class="g6" src="https://images.unsplash.com/photo-1469234496837-d0101f54be3e?w=1000&q=75&auto=format&fit=crop" alt="Wine glasses by the window" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1701722952679-beffce26d77a?w=600&q=75&auto=format&fit=crop" alt="Dining room" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="reserve" style="padding-top:20px">
+  <div class="wrap">
+    <div class="reserve rv">
+      <div class="reserve-img"><div><h4>Private dining</h4><p>Our cellar room seats up to 14 guests. Ask us about celebrations and set menus.</p></div></div>
+      <form id="rform" novalidate>
+        <span class="kicker">Reservations</span>
+        <h2 class="serif">Book your table</h2>
+        <div class="grid2">
+          <div class="f"><label for="date">Date</label><input id="date" type="date" required></div>
+          <div class="f"><label for="guests">Guests</label><select id="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7+ (we'll call you)</option></select></div>
+        </div>
+        <div class="f"><label>Time</label><div class="slots"></div></div>
+        <div class="f"><label for="exp">Experience</label><select id="exp"><option value="alacarte">À la carte</option><option value="tasting">Chef's tasting ($115)</option><option value="private">Private dining room</option></select></div>
+        <div class="grid2">
+          <div class="f"><label for="name">Name</label><input id="name" required autocomplete="name"></div>
+          <div class="f"><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="f"><label for="note">Occasion or allergies</label><input id="note" placeholder="Birthday, anniversary, nut allergy..."></div>
+        <p class="err"></p>
+        <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center;margin-top:8px">Confirm reservation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="wrap info">
+  <div><h5>Find us</h5><p>14 Ember Lane<br>Old Town district</p></div>
+  <div><h5>Hours</h5><p>Tue – Sun · 6 pm – 11:30 pm<br>Sunday lunch · 12 – 3 pm</p></div>
+  <div><h5>Contact</h5><p>hello@saffrontable.demo<br>Walk-ins welcome at the bar</p></div>
+</div>
+<footer><div class="wrap"><span>© 2027 Saffron Table (concept brand). Photos: Unsplash.</span><span>Website by <a href="https://devhustech.vercel.app" target="_blank" rel="noopener">DevHusTech</a></span></div></footer>
+
+<div class="lightbox"><img alt=""></div>
+<div class="modal"><div class="modal-card"><span class="kicker">Reservation confirmed</span><h3>See you soon</h3><p class="m-text"></p><div class="ticket"><div><small>Date</small><b class="m-date"></b></div><div><small>Time</small><b class="m-time"></b></div><div><small>Guests</small><b class="m-guests"></b></div></div><p style="font-size:13px">Demo only: no reservation was sent.</p><button class="btn btn-line" style="margin-top:24px" data-close>Close</button></div></div>
+
+<script>
+const MENU = {
+  starters: [['Smoked burrata', 'Charred peach, hazelnut, basil oil', 16, 'V'], ['Oysters on ember', 'Smoked butter, lemon, sea herbs', 21, 'GF'], ['Beef tartare', 'Cured yolk, capers, rye crisp', 19, ''], ['Hearth flatbread', 'Whipped feta, honey, za\'atar', 12, 'V'], ['Grilled octopus', 'Romesco, potato, paprika oil', 22, 'GF'], ['Garden leaves', 'Pickled shallot, aged vinegar', 11, 'V GF']],
+  mains: [['Fire-roasted sea bass', 'Charred leek, saffron beurre blanc', 42, 'GF'], ['Ember-aged ribeye', 'Bone marrow jus, roasted shallots', 58, 'GF'], ['Lamb shoulder', 'Slow-cooked 12 hours, smoked yoghurt', 44, ''], ['Wild mushroom risotto', 'Aged parmesan, truffle, thyme', 32, 'V'], ['Half chicken', 'Brined, flame-grilled, salsa verde', 34, 'GF'], ['Cauliflower steak', 'Tahini, pomegranate, dukkah', 28, 'V']],
+  desserts: [['Burnt honey & fig', 'Fig leaf ice cream, honeycomb', 18, 'V'], ['Dark chocolate', 'Olive oil, sea salt, crème fraîche', 16, 'V'], ['Basque cheesecake', 'Burnt top, seasonal fruit', 15, 'V'], ['Cheese trolley', 'Three cheeses, quince, crackers', 22, '']],
+  drinks: [['Saffron spritz', 'Saffron cordial, prosecco, orange', 15, ''], ['Smoked old fashioned', 'Bourbon, demerara, cherry wood smoke', 17, ''], ['Sommelier\'s glass', 'Ask about tonight\'s pours', 14, ''], ['Garden cooler', 'Cucumber, elderflower, soda (alcohol-free)', 9, 'V']],
+};
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+function menu(t) { $('.menu-list').innerHTML = MENU[t].map((m, i) => `<div class="mi" style="animation-delay:${i * 70}ms"><h4>${m[0]}${m[3] ? `<small>${m[3]}</small>` : ''}</h4><b>$${m[2]}</b><p>${m[1]}</p></div>`).join(''); }
+menu('starters');
+$$('.tab').forEach((b) => b.onclick = () => { $$('.tab').forEach((x) => x.classList.toggle('on', x === b)); menu(b.dataset.tab); });
+// nav + reveal + counters
+addEventListener('scroll', () => $('.nav').classList.toggle('solid', scrollY > 60), { passive: true });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add('in'); e.target.querySelectorAll('.count').forEach(count); io.unobserve(e.target); }), { threshold: .18 });
+$$('.rv').forEach((el) => io.observe(el));
+function count(el) { const to = +el.dataset.to; let n = 0; const st = performance.now(); const f = (t) => { n = Math.min(1, (t - st) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - n, 3))); if (n < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+// gallery lightbox
+$$('.gallery img').forEach((img) => img.onclick = () => { $('.lightbox img').src = img.src.replace(/w=\d+/, 'w=1800'); $('.lightbox').classList.add('on'); });
+$('.lightbox').onclick = () => $('.lightbox').classList.remove('on');
+// reservation
+const date = $('#date');
+const today = new Date(); const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+date.min = iso(today); date.value = iso(new Date(today.getTime() + 864e5));
+const TIMES = ['18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30'];
+let time = '';
+function slots() {
+  const seed = date.value.split('-').reduce((a, b) => a + +b, 0);
+  $('.slots').innerHTML = TIMES.map((t, i) => `<button type="button" class="slot" data-t="${t}" ${((seed + i) % 4 === 0) ? 'disabled title="Fully booked"' : ''}>${t}</button>`).join('');
+  time = '';
+}
+slots(); date.onchange = slots;
+$('.slots').onclick = (e) => { const b = e.target.closest('.slot'); if (!b || b.disabled) return; time = b.dataset.t; $$('.slot').forEach((x) => x.classList.toggle('on', x === b)); };
+$$('[data-pick]').forEach((a) => a.onclick = () => { $('#exp').value = a.dataset.pick; });
+$('#rform').onsubmit = (e) => {
+  e.preventDefault();
+  const err = $('.err');
+  if (!date.value) return err.textContent = 'Please choose a date.';
+  if (!time) return err.textContent = 'Please pick a time.';
+  if (!$('#name').value.trim()) return err.textContent = 'Please add your name.';
+  if (!/\S+@\S+\.\S+/.test($('#email').value)) return err.textContent = 'Please add a valid email.';
+  err.textContent = '';
+  const d = new Date(date.value + 'T12:00');
+  $('.m-date').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  $('.m-time').textContent = time; $('.m-guests').textContent = $('#guests').value.split(' ')[0];
+  $('.m-text').textContent = `Thank you, ${$('#name').value.split(' ')[0]}. A confirmation would be sent to ${$('#email').value}.`;
+  $('.modal').classList.add('on');
+};
+$('[data-close]').onclick = () => $('.modal').classList.remove('on');
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('.modal').classList.remove('on'); $('.lightbox').classList.remove('on'); } });
+</script>
+</body>
+</html>
