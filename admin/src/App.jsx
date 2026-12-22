@@ -9,8 +9,9 @@ import Services from './pages/Services.jsx';
 import ProjectsPage from './pages/Projects.jsx';
 import QuotesPage from './pages/Quotes.jsx';
 import Settings from './pages/Settings.jsx';
+import Launch from './pages/Launch.jsx';
 
-const PAGES = { '/': Overview, '/services': Services, '/projects': ProjectsPage, '/quotes': QuotesPage, '/settings': Settings };
+const PAGES = { '/': Overview, '/services': Services, '/projects': ProjectsPage, '/quotes': QuotesPage, '/launch': Launch, '/settings': Settings };
 
 export default function App() {
   const { admin, checking, path, go } = useApp();
