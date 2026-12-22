@@ -16,16 +16,17 @@ export const DEFAULT_SETTINGS = {
   preview: false,
 };
 
-const PREVIEW_KEY = 'dht-preview';
-function previewParam() {
+// Preview (lock bypass) only for the page opened with ?preview=KEY. It is kept in memory, not in browser storage,
+// so a reload or a normal visit always shows the countdown again.
+const PREVIEW = (() => {
   try {
+    sessionStorage.removeItem('dht-preview'); // older builds remembered the preview for the whole tab
     const q = new URLSearchParams(window.location.search);
     const fromHash = new URLSearchParams((window.location.hash.split('?')[1]) || '');
-    const k = q.get('preview') || fromHash.get('preview');
-    if (k) sessionStorage.setItem(PREVIEW_KEY, k);
-    return sessionStorage.getItem(PREVIEW_KEY) || '';
+    return q.get('preview') || fromHash.get('preview') || '';
   } catch { return ''; }
-}
+})();
+const previewParam = () => PREVIEW;
 
 const merge = (s = {}) => ({
   ...DEFAULT_SETTINGS,
@@ -68,12 +69,13 @@ export function SettingsProvider({ children }) {
       .catch(() => {})
       .finally(() => live && setReady(true));
     load();
+    const poll = setInterval(load, 30000); // pick up admin changes (lock on/off, offer) without a reload
     const onFocus = () => document.visibilityState !== 'hidden' && load();
     const onStorage = () => MOCK && load();
     window.addEventListener('focus', onFocus);
     window.addEventListener('storage', onStorage);
     document.addEventListener('visibilitychange', onFocus);
-    return () => { live = false; window.removeEventListener('focus', onFocus); window.removeEventListener('storage', onStorage); document.removeEventListener('visibilitychange', onFocus); };
+    return () => { live = false; clearInterval(poll); window.removeEventListener('focus', onFocus); window.removeEventListener('storage', onStorage); document.removeEventListener('visibilitychange', onFocus); };
   }, []);
 
   useEffect(() => {
