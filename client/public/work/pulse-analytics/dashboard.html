@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse · Live demo dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070810;--panel:#0d0f1b;--line:rgba(255,255,255,.07);--text:#eef0ff;--mute:#8389aa;--c1:#7c5cff;--c2:#22d3ee;--c3:#f472b6;--ok:#34d399;--bad:#fb7185;--grad:linear-gradient(100deg,#7c5cff,#22d3ee);--d:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:14px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ribbon{background:#000;color:var(--mute);font-size:12px;text-align:center;padding:7px}
+.ribbon a{color:#fff;text-decoration:underline}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 31px)}
+aside{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:calc(100vh - 31px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--d);font-weight:700;font-size:20px;padding:4px 10px 22px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--grad);display:grid;place-items:center}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--mute);transition:all .2s}
+.nav:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav.on{background:rgba(124,92,255,.14);color:#fff}
+.nav svg{width:18px;height:18px}
+.nav em{margin-left:auto;font-style:normal;font-size:11px;background:var(--c1);color:#fff;border-radius:99px;padding:1px 7px}
+.ws{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:12.5px;color:var(--mute)}
+.ws b{color:var(--text);display:block;font-size:13.5px;margin-bottom:4px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:62%;background:var(--grad)}
+main{padding:24px 30px 40px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.top h1{font-family:var(--d);font-size:26px;letter-spacing:-.02em}
+.top p{color:var(--mute);font-size:13px}
+.range{margin-left:auto;display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.range button{height:32px;padding:0 13px;border-radius:8px;color:var(--mute);font-size:13px}
+.range button.on{background:rgba(255,255,255,.08);color:#fff}
+.btn{height:38px;padding:0 14px;border-radius:10px;background:var(--grad);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h3{font-size:13px;color:var(--mute);font-weight:500;display:flex;align-items:center;justify-content:space-between}
+.kpi b{display:block;font-family:var(--d);font-size:30px;margin:8px 0 6px;letter-spacing:-.02em}
+.up{color:var(--ok);font-size:12.5px}.down{color:var(--bad);font-size:12.5px}
+.spark{height:36px;width:100%;margin-top:10px}
+.span3{grid-column:span 3}.span2{grid-column:span 2}.span1{grid-column:span 1}.span4{grid-column:span 4}
+canvas{width:100%;display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:#161a2e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;opacity:0;transition:opacity .15s;white-space:nowrap}
+.fun{display:grid;gap:12px;margin-top:16px}
+.fun div{display:grid;grid-template-columns:120px 1fr 52px;align-items:center;gap:10px;font-size:13px}
+.fun span{height:28px;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden}
+.fun span i{display:block;height:100%;background:var(--grad);border-radius:8px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+th{text-align:left;color:var(--mute);font-weight:500;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+th:hover{color:#fff}
+td{padding:11px 8px;border-bottom:1px solid var(--line)}
+td .mini{display:inline-block;height:6px;border-radius:9px;background:var(--grad);vertical-align:middle;margin-right:8px}
+.feed{margin-top:12px;display:grid;gap:2px;max-height:300px;overflow:hidden}
+.feed div{display:flex;gap:10px;align-items:center;padding:9px 6px;border-radius:8px;animation:in .5s}
+.feed div:first-child{background:rgba(124,92,255,.1)}
+.feed i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:rgba(255,255,255,.06);flex:none}
+.feed small{color:var(--mute);margin-left:auto;font-size:11.5px;white-space:nowrap}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px;animation:p 1.6s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}}
+.geo div{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px}
+.geo span{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.06);overflow:hidden}
+.geo span i{display:block;height:100%;background:var(--c2)}
+.ask{display:flex;gap:10px;margin-top:14px}
+.ask input{flex:1;height:42px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#fff;padding:0 14px;font:inherit;outline:0}
+.ask input:focus{border-color:var(--c1)}
+.answer{margin-top:12px;font-size:13.5px;color:#cfd3f2;min-height:60px;line-height:1.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--mute)}
+.chips button:hover{color:#fff;border-color:var(--c1)}
+.back{font-size:13px;color:var(--mute)}
+.back:hover{color:#fff}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}.span3,.span2,.span4{grid-column:span 2}}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{display:none}.grid{grid-template-columns:1fr}.span3,.span2,.span1,.span4{grid-column:auto}main{padding:18px}.range{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="ribbon">Live demo dashboard · Concept by <a href="https://devhustech.vercel.app" target="_blank" rel="noopener">DevHusTech</a> · Data is simulated</div>
+<div class="app">
+<aside>
+  <a class="logo" href="./"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></i>Pulse</a>
+  <a class="nav on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg>Overview</a>
+  <a class="nav" href="#funnel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Funnels</a>
+  <a class="nav" href="#pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z M9 9h6 M9 13h6"/></svg>Pages</a>
+  <a class="nav" href="#live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Live<em id="nav-live">42</em></a>
+  <a class="nav" href="#ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>Pulse AI</a>
+  <div class="ws"><b>Acme Workspace</b>Growth plan · 1.24M / 2M events<div class="bar"><i></i></div></div>
+  <a class="back" href="./" style="padding:12px 10px 0">← Back to website</a>
+</aside>
+<main>
+  <div class="top"><div><h1>Overview</h1><p>Welcome back. Here is how your product is doing.</p></div>
+    <div class="range"><button data-r="7">7 days</button><button class="on" data-r="30">30 days</button><button data-r="90">90 days</button></div>
+    <button class="btn" id="export">⤓ Export</button></div>
+
+  <div class="grid">
+    <div class="card kpi"><h3>Visitors</h3><b data-k="vis">0</b><span class="up" data-d="vis"></span><canvas class="spark" data-sp="0"></canvas></div>
+    <div class="card kpi"><h3>Sign-ups</h3><b data-k="sig">0</b><span class="up" data-d="sig"></span><canvas class="spark" data-sp="1"></canvas></div>
+    <div class="card kpi"><h3>Conversion</h3><b data-k="conv">0</b><span class="up" data-d="conv"></span><canvas class="spark" data-sp="2"></canvas></div>
+    <div class="card kpi"><h3>Revenue</h3><b data-k="rev">0</b><span class="up" data-d="rev"></span><canvas class="spark" data-sp="3"></canvas></div>
+
+    <div class="card span3" style="position:relative"><h3>Traffic &amp; sign-ups <span class="legend"><span><i style="background:#7c5cff"></i>Visitors</span><span><i style="background:#22d3ee"></i>Sign-ups ×10</span></span></h3><canvas id="main" style="height:280px;margin-top:14px"></canvas><div class="tip" id="tip"></div></div>
+    <div class="card span1"><h3>Traffic sources</h3><canvas id="donut" style="height:180px;margin-top:14px"></canvas><div class="geo" id="src"></div></div>
+
+    <div class="card span2" id="funnel"><h3>Trial funnel <span style="font-size:12px">last <b class="rlabel">30</b> days</span></h3><div class="fun" id="fun"></div></div>
+    <div class="card span2" id="live"><h3><span><span class="dot"></span>Live activity</span><span id="online" style="color:#fff;font-family:var(--d)">0 online</span></h3><div class="feed" id="feed"></div></div>
+
+    <div class="card span2" id="pages"><h3>Top pages <span style="font-size:12px">click a header to sort</span></h3><table><thead><tr><th data-s="path">Page</th><th data-s="views">Views ↓</th><th data-s="time">Avg. time</th><th data-s="bounce">Bounce</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="card span1"><h3>Top countries</h3><div class="geo" id="geo" style="margin-top:8px"></div></div>
+    <div class="card span1" id="ai"><h3>Pulse AI ✦</h3><div class="ask"><input id="q" placeholder="Ask about your data..."></div><div class="chips"><button>Why did sign-ups rise?</button><button>Best channel?</button><button>Churn risk?</button></div><div class="answer" id="answer">Ask a question and Pulse will explain the numbers.</div></div>
+  </div>
+</main>
+</div>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+let R = 30;
+const rnd = (seed) => () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+function series(n, base, vol, trend, seed) { const r = rnd(seed); let v = base; return Array.from({ length: n }, (_, i) => (v = Math.max(base * .4, v + (r() - .45) * vol + trend + Math.sin(i / 3) * vol * .3))); }
+let data = {};
+function build() {
+  const vis = series(R, 1400, 260, 8, 7 + R), sig = vis.map((v, i) => v * (.075 + Math.sin(i / 5) * .01));
+  data = { vis, sig };
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const K = { vis: Math.round(sum(vis)), sig: Math.round(sum(sig)), conv: (sum(sig) / sum(vis) * 100), rev: Math.round(sum(sig) * 11.8) };
+  const D = { vis: 12.4, sig: 8.9, conv: 2.1, rev: 15.6 };
+  $$('[data-k]').forEach((el) => { const k = el.dataset.k; tween(el, K[k], k === 'conv' ? (v) => v.toFixed(2) + '%' : k === 'rev' ? (v) => '$' + Math.round(v).toLocaleString('en-US') : (v) => Math.round(v).toLocaleString('en-US')); });
+  $$('[data-d]').forEach((el) => { const v = D[el.dataset.d] * (R === 7 ? .6 : R === 90 ? 1.7 : 1); el.textContent = `▲ ${v.toFixed(1)}% vs previous ${R} days`; });
+  $$('.spark').forEach((c, i) => spark(c, [vis, sig, sig.map((s, j) => s / vis[j]), sig.map((x) => x * 11.8)][i], ['#7c5cff', '#22d3ee', '#34d399', '#f472b6'][i]));
+  $$('.rlabel').forEach((e) => e.textContent = R);
+  mainChart(); funnel(); pages();
+}
+function tween(el, to, fmt) { const st = performance.now(); const f = (t) => { const k = Math.min(1, (t - st) / 900); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function ctx(c, h) { const d = devicePixelRatio || 1, w = c.clientWidth; h = h || c.clientHeight; c.width = w * d; c.height = h * d; const x = c.getContext('2d'); x.scale(d, d); return [x, w, h]; }
+function spark(c, arr, col) { const [x, w, h] = ctx(c, 36); const mn = Math.min(...arr), mx = Math.max(...arr); x.beginPath(); arr.forEach((v, i) => { const X = i / (arr.length - 1) * w, Y = h - 3 - (v - mn) / (mx - mn || 1) * (h - 6); i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); }
+let geom = null;
+function mainChart(hover = -1) {
+  const c = $('#main'); const [x, w, h] = ctx(c, 280); const pad = 30;
+  const vis = data.vis, sig = data.sig.map((s) => s * 10); const mx = Math.max(...vis, ...sig) * 1.1;
+  x.font = '11px Inter'; x.fillStyle = '#5d6385';
+  for (let i = 0; i <= 4; i++) { const Y = pad / 2 + (h - pad) * i / 4; x.strokeStyle = 'rgba(255,255,255,.06)'; x.beginPath(); x.moveTo(36, Y); x.lineTo(w, Y); x.stroke(); x.fillText(Math.round(mx * (1 - i / 4)).toLocaleString('en-US'), 0, Y + 4); }
+  const X = (i) => 40 + i / (vis.length - 1) * (w - 44), Y = (v) => pad / 2 + (h - pad) * (1 - v / mx);
+  geom = { X, n: vis.length };
+  // bars for signups
+  const bw = Math.max(3, (w - 44) / vis.length * .5);
+  sig.forEach((v, i) => { const g = x.createLinearGradient(0, Y(v), 0, h - pad / 2); g.addColorStop(0, 'rgba(34,211,238,.85)'); g.addColorStop(1, 'rgba(34,211,238,.1)'); x.fillStyle = i === hover ? '#22d3ee' : g; x.fillRect(X(i) - bw / 2, Y(v), bw, h - pad / 2 - Y(v)); });
+  // line for visitors
+  const fill = x.createLinearGradient(0, 0, 0, h); fill.addColorStop(0, 'rgba(124,92,255,.32)'); fill.addColorStop(1, 'rgba(124,92,255,0)');
+  x.beginPath(); vis.forEach((v, i) => { if (!i) x.moveTo(X(i), Y(v)); else { const px = X(i - 1), py = Y(vis[i - 1]); x.bezierCurveTo((px + X(i)) / 2, py, (px + X(i)) / 2, Y(v), X(i), Y(v)); } });
+  x.strokeStyle = '#7c5cff'; x.lineWidth = 2.6; x.stroke(); x.lineTo(X(vis.length - 1), h - pad / 2); x.lineTo(X(0), h - pad / 2); x.fillStyle = fill; x.fill();
+  if (hover >= 0) { x.strokeStyle = 'rgba(255,255,255,.25)'; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(X(hover), pad / 2); x.lineTo(X(hover), h - pad / 2); x.stroke(); x.setLineDash([]); x.beginPath(); x.arc(X(hover), Y(vis[hover]), 5, 0, 7); x.fillStyle = '#fff'; x.fill(); }
+}
+$('#main').addEventListener('mousemove', (e) => {
+  if (!geom) return; const r = e.target.getBoundingClientRect(); const mx = e.clientX - r.left;
+  let i = Math.round((mx - 40) / ((r.width - 44) / (geom.n - 1))); i = Math.max(0, Math.min(geom.n - 1, i));
+  mainChart(i); const tip = $('#tip'); const d = new Date(Date.now() - (geom.n - 1 - i) * 864e5);
+  tip.innerHTML = `<b>${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</b><br>Visitors: ${Math.round(data.vis[i]).toLocaleString('en-US')}<br>Sign-ups: ${Math.round(data.sig[i])}`;
+  tip.style.opacity = 1; tip.style.left = Math.min(r.width - 130, geom.X(i) + 26) + 'px'; tip.style.top = '60px';
+});
+$('#main').addEventListener('mouseleave', () => { $('#tip').style.opacity = 0; mainChart(); });
+function donut() {
+  const c = $('#donut'); const [x, w, h] = ctx(c, 180); const S = [['Organic', 46, '#7c5cff'], ['Paid', 24, '#22d3ee'], ['Social', 18, '#f472b6'], ['Referral', 12, '#34d399']];
+  let a = -Math.PI / 2; const cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2 - 6;
+  S.forEach(([, v, col]) => { const e = a + v / 100 * Math.PI * 2; x.beginPath(); x.arc(cx, cy, r, a + .03, e - .03); x.strokeStyle = col; x.lineWidth = 16; x.lineCap = 'round'; x.stroke(); a = e; });
+  x.fillStyle = '#fff'; x.font = '600 22px "Space Grotesk"'; x.textAlign = 'center'; x.fillText('46%', cx, cy + 2); x.font = '11px Inter'; x.fillStyle = '#8389aa'; x.fillText('organic', cx, cy + 18);
+  $('#src').innerHTML = S.map(([n, v, col]) => `<div><i style="width:8px;height:8px;border-radius:2px;background:${col};display:inline-block"></i>${n}<b style="margin-left:auto">${v}%</b></div>`).join('');
+}
+function funnel() {
+  const steps = [['Visited site', 100], ['Viewed pricing', 58], ['Started trial', 24], ['Activated', 15], ['Paid', 7.4]].map(([n, v]) => [n, v * (R === 7 ? .96 : R === 90 ? 1.02 : 1)]);
+  $('#fun').innerHTML = steps.map(([n, v]) => `<div>${n}<span><i style="width:0" data-w="${Math.min(100, v)}"></i></span><b>${v.toFixed(1)}%</b></div>`).join('');
+  requestAnimationFrame(() => $$('#fun i').forEach((i) => i.style.width = i.dataset.w + '%'));
+}
+let PAGES = [['/pricing', 18420, 72, 31], ['/', 41210, 48, 42], ['/features/funnels', 9310, 95, 28], ['/blog/retention-guide', 7804, 214, 22], ['/signup', 6120, 61, 18], ['/docs/quickstart', 5480, 188, 25]];
+let sortK = 'views', dir = -1;
+function pages() {
+  const idx = { path: 0, views: 1, time: 2, bounce: 3 }[sortK], f = R / 30;
+  const rows = [...PAGES].sort((a, b) => (a[idx] > b[idx] ? 1 : -1) * dir); const mx = Math.max(...PAGES.map((p) => p[1]));
+  $('#tbody').innerHTML = rows.map((p) => `<tr><td>${p[0]}</td><td><span class="mini" style="width:${p[1] / mx * 60}px"></span>${Math.round(p[1] * f).toLocaleString('en-US')}</td><td>${Math.floor(p[2] / 60)}m ${p[2] % 60}s</td><td>${p[3]}%</td></tr>`).join('');
+  $$('th').forEach((t) => t.textContent = t.textContent.replace(/ [↑↓]/, '') + (t.dataset.s === sortK ? (dir < 0 ? ' ↓' : ' ↑') : ''));
+}
+$$('th').forEach((t) => t.onclick = () => { if (sortK === t.dataset.s) dir *= -1; else { sortK = t.dataset.s; dir = -1; } pages(); });
+$('#geo').innerHTML = [['🇺🇸 United States', 34], ['🇬🇧 United Kingdom', 14], ['🇩🇪 Germany', 11], ['🇦🇪 UAE', 8], ['🇨🇦 Canada', 7], ['🇦🇺 Australia', 6]].map(([n, v]) => `<div>${n}<span><i style="width:${v * 2.6}%"></i></span><b>${v}%</b></div>`).join('');
+const EV = [['🎉', 'New sign-up', 'from Google Ads'], ['💳', 'Upgraded to Growth', '$49 / month'], ['👥', 'Team invite sent', '3 seats'], ['📊', 'Dashboard created', '"Q1 growth"'], ['🔁', 'Returning user', 'day 14 cohort'], ['🛒', 'Checkout started', 'Scale plan'], ['⚡', 'Feature used', 'Pulse AI']];
+const PL = ['Austin', 'London', 'Berlin', 'Dubai', 'Toronto', 'Sydney', 'Tokyo', 'Paris'];
+function ev() { const e = EV[Math.random() * EV.length | 0]; const d = document.createElement('div'); d.innerHTML = `<i>${e[0]}</i><div><b style="font-weight:500">${e[1]}</b><div style="color:var(--mute);font-size:12px">${e[2]} · ${PL[Math.random() * PL.length | 0]}</div></div><small>just now</small>`; const f = $('#feed'); f.prepend(d); [...f.children].forEach((c, i) => { if (i) c.querySelector('small').textContent = (i * 4) + 's ago'; }); while (f.children.length > 7) f.lastChild.remove(); const n = 38 + Math.random() * 14 | 0; $('#online').textContent = n + ' online'; $('#nav-live').textContent = n; }
+for (let i = 0; i < 6; i++) ev(); setInterval(ev, 2200);
+const ANS = { 'Why did sign-ups rise?': 'Sign-ups rose 8.9% mainly from the new pricing page (+31% visits) and the "Retention guide" blog post, which now ranks on page 1 for "user retention". Paid traffic was flat.', 'Best channel?': 'Organic search brings 46% of visitors and converts at 2.9%, the best of any channel. Social converts lowest (1.1%) but has the highest week-4 retention.', 'Churn risk?': '27 paying workspaces have not logged in for 10+ days. 19 of them never invited a teammate. A reminder email with a team-invite prompt is the quickest fix.' };
+function answer(q) { const a = ANS[q] || `Here's what I found for "${q}": traffic is up 12.4% this period, driven by organic search and the pricing page. No unusual drops detected. (Demo answer)`; const el = $('#answer'); el.textContent = ''; let i = 0; const t = setInterval(() => { el.textContent = a.slice(0, ++i); if (i >= a.length) clearInterval(t); }, 14); }
+$$('.chips button').forEach((b) => b.onclick = () => { $('#q').value = b.textContent; answer(b.textContent); });
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.value.trim()) answer(e.target.value.trim()); });
+$$('.range button').forEach((b) => b.onclick = () => { $$('.range button').forEach((x) => x.classList.toggle('on', x === b)); R = +b.dataset.r; build(); });
+$('#export').onclick = () => { const rows = [['day', 'visitors', 'signups'], ...data.vis.map((v, i) => [i + 1, Math.round(v), Math.round(data.sig[i])])]; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv' })); a.download = `pulse-demo-${R}d.csv`; a.click(); };
+build(); donut();
+addEventListener('resize', () => { mainChart(); donut(); });
+</script>
+</body>
+</html>
