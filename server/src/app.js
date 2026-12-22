@@ -11,6 +11,7 @@ import authRoutes from './routes/auth.js';
 import serviceRoutes from './routes/services.js';
 import quoteRoutes from './routes/quotes.js';
 import projectRoutes from './routes/projects.js';
+import settingsRoutes from './routes/settings.js';
 
 const app = express();
 app.set('trust proxy', 1); // correct client IPs behind Vercel / Render / Nginx (rate limiting)
@@ -48,6 +49,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/quotes', quoteRoutes);
 app.use('/api/projects', projectRoutes);
+app.use('/api/settings', settingsRoutes);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
 // eslint-disable-next-line no-unused-vars
