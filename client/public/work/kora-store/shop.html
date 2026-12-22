@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop all pieces · Kora</title>
+<meta name="description" content="Browse handmade ceramics, furniture, textiles and living pieces. Concept e-commerce store by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="shop">
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">Home</a> / <span id="crumb">Shop</span></nav>
+  <div class="phead"><div><span class="eyebrow">The collection</span><h1 class="serif" id="shop-title">All pieces</h1></div><p>Handmade in small batches. Filter by category, price or sale, and search by name or material.</p></div>
+  <div class="shop">
+    <aside class="filters" id="filters">
+      <div><h4>Search</h4><input class="fsearch" id="f-q" placeholder="e.g. linen, oak, vase"></div>
+      <div><h4>Category</h4><div id="f-cats"></div></div>
+      <div><h4>Price</h4><input type="range" id="f-max" min="50" max="2000" step="50" value="2000"><p class="small" id="maxv">Any price</p></div>
+      <div><h4>Offers</h4><label class="fl"><input type="checkbox" id="f-sale"><span>On sale only</span></label></div>
+    </aside>
+    <div>
+      <div class="toolbar"><span id="count"></span><button class="chip" id="ftoggle">Filters</button><select class="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select></div>
+      <div class="grid"></div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

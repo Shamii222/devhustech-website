@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your bag · Kora</title>
+<meta name="description" content="Review your bag, apply a promo code and check out. Concept e-commerce store by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cart">
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">Home</a> / <span>Bag</span></nav>
+  <div class="phead"><h1 class="serif">Your bag</h1><a class="btn btn-line" href="shop.html">← Continue shopping</a></div>
+  <div id="cart-main" class="cart">
+    <div id="cart-lines"></div>
+    <aside class="panel sand sticky">
+      <h3>Order summary</h3>
+      <div id="cart-sum"></div>
+      <form class="promo" id="promo"><input name="code" placeholder="Promo code (try KORA10)" aria-label="Promo code"><button class="btn btn-line" type="submit">Apply</button></form>
+      <p id="promo-msg"></p>
+      <a class="btn btn-dark checkout-btn" style="width:100%" href="checkout.html">Checkout →</a>
+      <p class="small" style="text-align:center;margin-top:12px">Secure checkout · Free 30-day returns</p>
+    </aside>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

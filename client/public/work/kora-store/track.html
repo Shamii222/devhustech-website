@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track your order · Kora</title>
+<meta name="description" content="Track a Kora order step by step. Concept e-commerce store by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="track">
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">Home</a> / <span>Track an order</span></nav>
+  <div class="track-box"><span class="eyebrow">Order tracking</span><h1 class="serif" style="font-size:clamp(40px,5vw,62px);margin-top:10px">Where’s my order?</h1><p class="small">Enter the order number from your confirmation.</p>
+    <form id="track-form"><input id="tid" placeholder="e.g. KR-DEMO1" aria-label="Order number" required><button class="btn btn-dark" type="submit">Track</button></form><p id="hint"></p></div>
+  <div id="track-out"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

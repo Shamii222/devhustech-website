@@ -4,24 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kora · Objects for slow living</title>
-<meta name="description" content="Kora: handmade ceramics, furniture and textiles for calm homes. A concept e-commerce store designed and built by DevHusTech.">
+<meta name="description" content="Kora: handmade ceramics, furniture and textiles for calm homes. A concept multi-page e-commerce store designed and built by DevHusTech.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="ribbon">Concept project · Designed &amp; built by <a href="https://devhustech.vercel.app" target="_blank" rel="noopener">DevHusTech</a> · Demo store, no real orders</div>
-<header class="hdr">
-  <div class="wrap">
-    <a class="logo" href="./">kora<span>.</span></a>
-    <nav class="nav"><a href="#shop" data-filter="All">Shop</a><a href="#shop" data-filter="Ceramics">Ceramics</a><a href="#shop" data-filter="Furniture">Furniture</a><a href="#story">Our makers</a></nav>
-    <div class="hdr-actions">
-      <button class="icon-btn" data-filter="Saved" aria-label="Saved"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5c-2.2 4.6-9.2 9-9.2 9z"/></svg></button>
-      <button class="icon-btn" data-cart aria-label="Bag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count">0</span></button>
-    </div>
-  </div>
-</header>
-
+<body data-page="home">
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -29,82 +17,39 @@
         <span class="eyebrow">Winter collection · 2027</span>
         <h1 class="serif">Objects for <em>slow</em> living.</h1>
         <p>Handmade ceramics, honest furniture and soft textiles from small studios. Fewer things, chosen well.</p>
-        <div class="hero-cta"><a class="btn btn-dark" href="#shop">Shop the collection →</a><a class="btn btn-line" href="#story">Meet the makers</a></div>
+        <div class="hero-cta"><a class="btn btn-dark" href="shop.html">Shop the collection →</a><a class="btn btn-line" href="about.html">Meet the makers</a></div>
       </div>
       <div class="hero-stats"><div><b>40+</b><span>independent makers</span></div><div><b>4.9★</b><span>average rating</span></div><div><b>30 days</b><span>free returns</span></div></div>
     </div>
     <div class="hero-media">
-      <img src="https://images.unsplash.com/photo-1747336754870-ca7b10cc75f5?w=1400&q=80&auto=format&fit=crop" alt="Calm neutral living room">
-      <button class="hero-tag" data-view="sofa-set"><img src="https://images.unsplash.com/photo-1747336754870-ca7b10cc75f5?w=160&q=70&auto=format&fit=crop" alt=""><div><small>Featured</small><b>Haven Living Set</b><small>$1,890 · View →</small></div></button>
+      <img src="https://images.unsplash.com/photo-1747336754870-ca7b10cc75f5?w=1400&q=75&auto=format&fit=crop" alt="Calm neutral living room">
+      <a class="hero-tag" href="product.html?id=sofa-set"><img src="https://images.unsplash.com/photo-1747336754870-ca7b10cc75f5?w=160&q=75&auto=format&fit=crop" alt=""><div><small>Featured</small><b>Haven Living Set</b><small>$1,890 · View →</small></div></a>
     </div>
   </div>
   <div class="marquee"><div>Free shipping over $150 <i>✦</i> Handmade in small batches <i>✦</i> 30-day returns <i>✦</i> Plastic-free packaging <i>✦</i> Free shipping over $150 <i>✦</i> Handmade in small batches <i>✦</i> 30-day returns <i>✦</i> Plastic-free packaging <i>✦</i></div></div>
 </section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">Browse</span><h2 class="serif">Shop by room</h2></div></div>
-    <div class="cats">
-      <div class="cat rv" data-filter="Ceramics"><img src="https://images.unsplash.com/photo-1631125915902-d8abe9225ff2?w=700&q=75&auto=format&fit=crop" alt="Ceramics" loading="lazy"><span>Ceramics <b>→</b></span></div>
-      <div class="cat rv" data-filter="Furniture"><img src="https://images.unsplash.com/photo-1617864674494-312a80ac90ae?w=700&q=75&auto=format&fit=crop" alt="Furniture" loading="lazy"><span>Furniture <b>→</b></span></div>
-      <div class="cat rv" data-filter="Textiles"><img src="https://images.unsplash.com/photo-1571164860029-856acbc24b4a?w=700&q=75&auto=format&fit=crop" alt="Textiles" loading="lazy"><span>Textiles <b>→</b></span></div>
-      <div class="cat rv" data-filter="Living"><img src="https://images.unsplash.com/photo-1567225557594-88d73e55f2cb?w=700&q=75&auto=format&fit=crop" alt="Living" loading="lazy"><span>Living <b>→</b></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="shop" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">The collection</span><h2 class="serif">Pieces we love right now</h2></div></div>
-    <div class="toolbar">
-      <button class="chip on" data-filter="All">All</button><button class="chip" data-filter="Ceramics">Ceramics</button><button class="chip" data-filter="Furniture">Furniture</button><button class="chip" data-filter="Textiles">Textiles</button><button class="chip" data-filter="Living">Living</button><button class="chip" data-filter="Saved">♡ Saved</button>
-      <select class="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
-    </div>
-    <div class="grid"></div>
-  </div>
-</section>
-
-<section class="sec" id="story">
-  <div class="wrap story">
-    <div class="story-imgs rv"><img src="https://images.unsplash.com/photo-1631125916276-69bcd14e3980?w=1000&q=75&auto=format&fit=crop" alt="Clay jars" loading="lazy"><img src="https://images.unsplash.com/photo-1665512594386-051aad8b9f68?w=700&q=75&auto=format&fit=crop" alt="Vase detail" loading="lazy"></div>
-    <div class="rv">
-      <span class="eyebrow">Our makers</span>
-      <h2 class="serif">Made by hand, by people with names.</h2>
-      <p>Every Kora piece comes from a small studio we know personally. We visit, we listen, and we pay fairly, so the craft can keep going.</p>
-      <p>The result: objects with tiny marks of the hand that made them, built to be used every day and kept for years.</p>
-      <div class="perks"><div class="perk">🌿<b>Natural materials</b><span>Clay, oak, linen, wool.</span></div><div class="perk">📦<b>Plastic-free</b><span>Recycled, compostable wrap.</span></div><div class="perk">↺<b>30-day returns</b><span>Free and simple.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
-  <div class="news rv">
-    <div><h2 class="serif">10% off your first order.</h2><p>New pieces, studio stories and early access to drops. One email a month, never more.</p></div>
-    <div><form><input name="email" type="email" placeholder="Your email address" aria-label="Email"><button class="btn btn-light" type="submit">Join</button></form><p class="ok"></p></div>
-  </div>
-</section>
-
-<footer class="ftr">
-  <div class="wrap">
-    <div class="ftr-grid">
-      <div><a class="logo" href="./">kora<span>.</span></a><p style="color:var(--mute);margin-top:12px;max-width:320px;font-size:14.5px">Objects for slow living. A concept store designed and built by DevHusTech to show what a modern e-commerce website can do.</p></div>
-      <div><h4>Shop</h4><ul><li>Ceramics</li><li>Furniture</li><li>Textiles</li><li>Gift cards</li></ul></div>
-      <div><h4>Help</h4><ul><li>Shipping</li><li>Returns</li><li>Care guide</li><li>Contact</li></ul></div>
-      <div><h4>Follow</h4><ul><li>Instagram</li><li>Pinterest</li><li>Journal</li></ul></div>
-    </div>
-    <div class="ftr-bottom"><span>© 2027 Kora (concept brand). Photos: Unsplash.</span><span>Website by <a href="https://devhustech.vercel.app" style="text-decoration:underline">DevHusTech</a></span></div>
-  </div>
-</footer>
-
-<div class="scrim"></div>
-<aside class="drawer" aria-label="Shopping bag">
-  <div class="drawer-head"><h3>Your bag</h3><button class="icon-btn drawer-x" aria-label="Close">✕</button></div>
-  <div class="ship"><span class="ship-text"></span><div class="bar"><i></i></div></div>
-  <div class="items"></div>
-  <div class="drawer-foot"><div class="row"><span>Subtotal</span><b class="sub">$0</b></div><p style="font-size:12.5px;color:var(--mute);margin-bottom:14px">Taxes and shipping calculated at checkout.</p><a class="btn btn-dark checkout-btn" style="width:100%" href="checkout.html">Checkout →</a></div>
-</aside>
-<div class="modal"></div>
-<div class="toast"></div>
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><div><span class="eyebrow">Browse</span><h2 class="serif">Shop by category</h2></div><a class="btn btn-line" href="shop.html">View all pieces</a></div>
+  <div class="cats"><a class="cat rv" href="shop.html?cat=Ceramics"><img src="https://images.unsplash.com/photo-1631125915902-d8abe9225ff2?w=700&q=75&auto=format&fit=crop" alt="Ceramics" loading="lazy"><span>Ceramics <b>→</b></span></a><a class="cat rv" href="shop.html?cat=Furniture"><img src="https://images.unsplash.com/photo-1617864674494-312a80ac90ae?w=700&q=75&auto=format&fit=crop" alt="Furniture" loading="lazy"><span>Furniture <b>→</b></span></a><a class="cat rv" href="shop.html?cat=Textiles"><img src="https://images.unsplash.com/photo-1571164860029-856acbc24b4a?w=700&q=75&auto=format&fit=crop" alt="Textiles" loading="lazy"><span>Textiles <b>→</b></span></a><a class="cat rv" href="shop.html?cat=Living"><img src="https://images.unsplash.com/photo-1567225557594-88d73e55f2cb?w=700&q=75&auto=format&fit=crop" alt="Living" loading="lazy"><span>Living <b>→</b></span></a></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-head rv"><div><span class="eyebrow">New this season</span><h2 class="serif">Pieces we love right now</h2></div><a class="btn btn-line" href="shop.html">Shop all</a></div>
+  <div class="grid" data-grid="featured"></div>
+</div></section>
+<section class="wrap"><div class="story rv" style="background:var(--sand);border-radius:30px;padding:50px">
+  <div class="story-imgs" style="height:460px"><img src="https://images.unsplash.com/photo-1631125916276-69bcd14e3980?w=1000&q=75&auto=format&fit=crop" alt="Clay jars" loading="lazy"><img src="https://images.unsplash.com/photo-1665512594386-051aad8b9f68?w=700&q=75&auto=format&fit=crop" alt="Vase detail" loading="lazy"></div>
+  <div><span class="eyebrow">Winter sale</span><h2 class="serif">Up to 20% off selected pieces.</h2><p>Storage jars, vessel sets and more, while stock lasts. Use code <b>KORA10</b> for an extra 10% at checkout.</p><a class="btn btn-dark" href="shop.html?sale=1">Shop the sale →</a></div>
+</div></section>
+<section class="sec"><div class="wrap story">
+  <div class="rv"><span class="eyebrow">Our makers</span><h2 class="serif">Made by hand, by people with names.</h2><p>Every Kora piece comes from a small studio we know personally. We visit, we listen, and we pay fairly, so the craft can keep going.</p>
+  <div class="perks"><div class="perk">🌿<b>Natural materials</b><span>Clay, oak, linen, wool.</span></div><div class="perk">📦<b>Plastic-free</b><span>Recycled, compostable wrap.</span></div><div class="perk">↺<b>30-day returns</b><span>Free and simple.</span></div></div>
+  <a class="btn btn-line" style="margin-top:26px" href="about.html">Read our story →</a></div>
+  <div class="story-imgs rv"><img src="https://images.unsplash.com/photo-1617864674494-312a80ac90ae?w=1000&q=75&auto=format&fit=crop" alt="Oak lounge chair" loading="lazy"><img src="https://images.unsplash.com/photo-1571164860029-856acbc24b4a?w=700&q=75&auto=format&fit=crop" alt="Linen cushions" loading="lazy"></div>
+</div></section>
+<section class="wrap"><div class="news rv">
+  <div><h2 class="serif">10% off your first order.</h2><p>New pieces, studio stories and early access to drops. One email a month, never more.</p></div>
+  <div><form><input name="email" type="email" placeholder="Your email address" aria-label="Email"><button class="btn btn-light" type="submit">Join</button></form><p class="ok"></p></div>
+</div></section>
 <script src="app.js"></script>
 </body>
 </html>
