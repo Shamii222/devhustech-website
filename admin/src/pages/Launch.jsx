@@ -4,15 +4,47 @@ import { useApp } from '../lib/app.jsx';
 import { SITE_URL } from '../lib/env.js';
 import { Confirm, Spinner, Switch } from '../components/ui.jsx';
 
-// datetime-local works in the admin's own clock; we store UTC on the server.
+// The launch is one moment for the whole world. The admin types it in a chosen time zone; we store UTC.
+export const ZONES = [
+  ['Africa/Johannesburg', 'South Africa (SAST, UTC+2)'],
+  ['Asia/Karachi', 'Pakistan (PKT, UTC+5)'],
+  ['Asia/Dubai', 'UAE (GST, UTC+4)'],
+  ['Asia/Riyadh', 'Saudi Arabia (UTC+3)'],
+  ['Europe/London', 'United Kingdom (GMT)'],
+  ['Europe/Berlin', 'Central Europe (CET)'],
+  ['America/New_York', 'US East (ET)'],
+  ['America/Los_Angeles', 'US West (PT)'],
+  ['Australia/Sydney', 'Australia East (AET)'],
+  ['UTC', 'UTC'],
+];
+const partsIn = (ms, tz) => {
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  return Object.fromEntries(f.formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+};
+const offsetOf = (ms, tz) => { const p = partsIn(ms, tz); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(ms / 60000) * 60000; };
+// UTC ISO -> "YYYY-MM-DDTHH:mm" as a wall clock in tz
+const toZoned = (iso, tz) => {
+  if (!iso) return '';
+  const ms = new Date(iso).getTime();
+  if (Number.isNaN(ms)) return '';
+  try { const p = partsIn(ms, tz); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; } catch { return ''; }
+};
+// "YYYY-MM-DDTHH:mm" wall clock in tz -> UTC ISO
+const fromZoned = (v, tz) => {
+  if (!v) return null;
+  const [d, t] = v.split('T'); const [y, mo, da] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number);
+  const guess = Date.UTC(y, mo - 1, da, h, mi);
+  try { let ms = guess - offsetOf(guess, tz); ms = guess - offsetOf(ms, tz); return new Date(ms).toISOString(); } catch { return new Date(guess).toISOString(); }
+};
+// Offer end time: admin's own clock.
 const toLocal = (iso) => {
   if (!iso) return '';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
-  const off = d.getTimezoneOffset() * 60000;
-  return new Date(d.getTime() - off).toISOString().slice(0, 16);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 };
 const fromLocal = (v) => (v ? new Date(v).toISOString() : null);
+const fmtIn = (iso, tz) => { try { return new Date(iso).toLocaleString('en-GB', { timeZone: tz, dateStyle: 'medium', timeStyle: 'short' }); } catch { return ''; } };
 
 function left(ms) {
   if (ms <= 0) return 'Website is open';
@@ -101,9 +133,16 @@ export default function Launch() {
         <Row title="Lock website until launch" hint="Turn off to open the website right now."><Switch checked={launch.enabled} onChange={(v) => set('launch', 'enabled', v)} label="Lock website" /></Row>
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="field">
-            <label>Opens at (your local time)</label>
-            <input type="datetime-local" value={toLocal(launch.at)} onChange={(e) => e.target.value && set('launch', 'at', fromLocal(e.target.value))} />
-            <p className="hint">Set: {new Date(launch.at).toLocaleString('en-GB', { timeZone: 'Asia/Karachi', dateStyle: 'medium', timeStyle: 'short' })} PKT</p>
+            <label>Time zone</label>
+            <select value={launch.tz || 'Africa/Johannesburg'} onChange={(e) => set('launch', 'tz', e.target.value)}>
+              {ZONES.map(([z, n]) => <option key={z} value={z}>{n}</option>)}
+            </select>
+            <p className="hint">The website opens at the same moment everywhere.</p>
+          </div>
+          <div className="field">
+            <label>Opens at ({(ZONES.find(([z]) => z === (launch.tz || 'Africa/Johannesburg')) || [, launch.tz])[1]})</label>
+            <input type="datetime-local" value={toZoned(launch.at, launch.tz || 'Africa/Johannesburg')} onChange={(e) => e.target.value && set('launch', 'at', fromZoned(e.target.value, launch.tz || 'Africa/Johannesburg'))} />
+            <p className="hint">= {fmtIn(launch.at, 'Asia/Karachi')} Pakistan · {fmtIn(launch.at, 'Europe/London')} UK · {fmtIn(launch.at, 'America/New_York')} New York</p>
           </div>
           <div className="field">
             <label>Heading</label>
