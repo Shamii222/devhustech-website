@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instant freight quote · Atlas Logistics</title>
+<meta name="description" content="Get a live freight price and transit time for sea, air or road. Concept website revamp by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="quote">
+<section class="phero"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Get a quote</p><span class="tag">Instant quote</span><h1>Your price in seconds, not days.</h1><p>Change any option and the estimate updates live. On the old site this took a downloaded form, a fax and up to five days.</p></div></section><section class="sec" id="quote" style="padding-top:60px"><div class="wrap">
+  
+  <div class="qt">
+    <div class="box rv"><div class="qform">
+      <div class="fld"><label>From</label><select id="qFrom"></select></div>
+      <div class="fld"><label>To</label><select id="qTo"></select></div>
+      <div class="fld full"><label>Mode</label><div class="modes" id="modes"><button type="button" data-m="sea" class="on"><span>🚢</span>Sea</button><button type="button" data-m="air"><span>✈️</span>Air</button><button type="button" data-m="road"><span>🚚</span>Road</button></div></div>
+      <div class="fld full"><label>Weight</label><div class="range"><input type="range" id="qW" min="100" max="20000" step="100" value="2400"><output id="qWo">2,400 kg</output></div></div>
+      <div class="fld full"><label>Volume</label><div class="range"><input type="range" id="qV" min="1" max="68" value="12"><output id="qVo">12 m³</output></div></div>
+      <div class="fld"><label>Cargo type</label><select id="qT"><option value="1">General goods</option><option value="1.25">Fragile</option><option value="1.4">Temperature controlled</option><option value="1.6">Hazardous (DG)</option></select></div>
+      <div class="fld"><label>Extras</label><select id="qX"><option value="0">None</option><option value="180">Customs clearance</option><option value="320">Customs + insurance</option><option value="520">Customs + insurance + last mile</option></select></div>
+    </div></div>
+    <div class="res rv">
+      <small>Estimated total</small>
+      <div class="price" id="qP">$0</div>
+      <small id="qNote">All-in estimate, USD</small>
+      <div class="rows"><div><span>Transit time</span><b id="qTime">—</b></div><div><span>Distance</span><b id="qDist">—</b></div><div><span>Chargeable weight</span><b id="qCw">—</b></div><div><span>CO₂ estimate</span><b id="qCo">—</b></div></div>
+      <button class="btn btn-a" id="qBook">Book this shipment →</button>
+      <p class="fine">Demo calculator with sample rates. No booking is made.</p>
+    </div>
+  </div>
+</div></section>
+<section class="wrap"><div class="cta rv"><h2>Ready to ship smarter?</h2><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-a" href="quote.html">Get an instant quote</a><a class="btn btn-g" href="old.html">Compare with old site</a></div></div></section>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track a shipment · Atlas Logistics</title>
+<meta name="description" content="Live shipment tracking with timeline and route map. Concept website revamp by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="track">
+<section class="phero"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Tracking</p><span class="tag">Live tracking</span><h1>Where is my shipment?</h1><p>Enter your Atlas tracking number. Try ATL-48213-KX (sea) or ATL-77102-AIR (air) for the demo.</p></div></section><section class="sec" id="track" style="padding-top:60px"><div class="wrap">
+  
+  <div class="trk">
+    <div class="box rv">
+      <form class="tin" id="mainTrack"><input id="tid" value="ATL-48213-KX" autocomplete="off"><button class="btn btn-a" type="submit">Track</button></form>
+      <div class="shp-head"><div><small id="shMode">Sea freight · 40ft container</small><h3 id="shRoute">Shanghai → Rotterdam</h3></div><span class="pill" id="shPill">In transit</span></div>
+      <div class="prog"><i id="prog"></i></div>
+      <ul class="tl" id="tl"></ul>
+    </div>
+    <div class="map rv" id="map">
+      <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid meet" id="mapsvg"></svg>
+      <div class="eta"><span>Estimated arrival</span><b id="eta">—</b></div>
+      <div class="cap"><div><span>From</span><b id="cFrom">—</b></div><div><span>Distance</span><b id="cDist">—</b></div><div style="text-align:right"><span>To</span><b id="cTo">—</b></div></div>
+    </div>
+  </div>
+</div></section>
+<section class="wrap"><div class="cta rv"><h2>Ready to ship smarter?</h2><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-a" href="quote.html">Get an instant quote</a><a class="btn btn-g" href="old.html">Compare with old site</a></div></div></section>
+<script src="app.js"></script>
+</body>
+</html>
