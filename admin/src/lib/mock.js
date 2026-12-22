@@ -1,5 +1,5 @@
 // Demo-mode API: same shape as the real server, data kept in this browser's localStorage.
-import { loadDemo, newReference, resetDemoStore, saveDemo } from './demoStore.js';
+import { defaultDemoSettings, loadDemo, newReference, resetDemoStore, saveDemo } from './demoStore.js';
 
 export const DEMO_LOGIN = { email: 'demo@devhustech.com', password: 'demo1234' };
 
@@ -70,6 +70,21 @@ export async function mockRequest(method, path, body) {
       return { project: p };
     }
     if (method === 'DELETE') { db.projects = db.projects.filter((x) => x !== p); save(); return { ok: true }; }
+  }
+
+  if (parts[0] === 'settings') {
+    if (!db.settings) db.settings = defaultDemoSettings();
+    const st = db.settings;
+    if (method === 'PUT') {
+      const { launch, promo, decor } = body || {};
+      if (promo && promo.percent !== undefined && (promo.percent < 0 || promo.percent > 90)) fail(400, 'Discount must be between 0 and 90%');
+      if (launch) { const { newPreviewKey, ...rest } = launch; Object.assign(st.launch, rest); if (newPreviewKey) st.launch.previewKey = Math.random().toString(36).slice(2, 12); }
+      if (promo) Object.assign(st.promo, promo);
+      if (decor) Object.assign(st.decor, decor);
+      st.updatedAt = new Date().toISOString();
+      save();
+    }
+    return { settings: { ...JSON.parse(JSON.stringify(st)), serverTime: new Date().toISOString() } };
   }
 
   if (parts[0] === 'quotes') {

@@ -14,10 +14,17 @@ const sampleQuotes = () => [
 ].map((q, i) => ({ id: `q${i + 1}`, reference: `DHT-DEMO-${1001 + i}`, name: `${q.firstName} ${q.lastName}`, notes: '', updatedAt: q.createdAt, ...q }));
 
 const seedProjects = () => projectsSeed.map((p, i) => ({ description: '', url: '', hasImage: false, image: '', showOnHome: true, active: true, ...p, id: `p${i + 1}`, order: i, createdAt: iso(200), updatedAt: iso(200) }));
+export const defaultDemoSettings = () => ({
+  launch: { enabled: true, at: '2026-12-24T19:00:00.000Z', title: 'Something big is opening', message: 'A new web studio for websites of every level, with our biggest offer ever.', previewKey: 'demo-preview' },
+  promo: { active: false, percent: 20, applyTo: 'all', serviceIds: [], popup: false, title: 'New Year launch offer', text: 'Our biggest discount ever on new websites. Limited time.', cta: 'See the offers', endsAt: null },
+  decor: { christmas: false, snow: true, lights: true, banner: 'Merry Christmas & a happy New Year from DevHusTech' },
+  updatedAt: new Date().toISOString(),
+});
 const seed = () => ({
   services: defaultServices.map((s, i) => ({ ...s, id: `s${i + 1}`, order: i, createdAt: iso(200), updatedAt: iso(200) })),
   quotes: sampleQuotes(),
   projects: seedProjects(),
+  settings: defaultDemoSettings(),
 });
 
 export function loadDemo() {
@@ -25,6 +32,7 @@ export function loadDemo() {
     const d = JSON.parse(localStorage.getItem(DEMO_KEY));
     if (d && Array.isArray(d.services) && Array.isArray(d.quotes)) {
       if (!Array.isArray(d.projects)) { d.projects = seedProjects(); saveDemo(d); } // older demo data
+      if (!d.settings) { d.settings = defaultDemoSettings(); saveDemo(d); }
       return d;
     }
   } catch { /* storage unavailable */ }
