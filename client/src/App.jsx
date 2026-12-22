@@ -13,6 +13,10 @@ import Contact from './pages/Contact.jsx';
 import Quote from './pages/Quote.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { MOCK } from './lib/env.js';
+import LaunchGate from './components/LaunchGate.jsx';
+import PromoPopup from './components/PromoPopup.jsx';
+import Decor from './components/Decor.jsx';
+import { useSettings } from './lib/settings.jsx';
 
 const ROUTES = {
   '/': { el: Home, title: 'DevHusTech | Web Development Studio' },
@@ -25,6 +29,7 @@ const ROUTES = {
 export default function App() {
   const { path } = useRouter();
   const { services } = useServices();
+  const { settings, locked } = useSettings();
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
   const route = ROUTES[clean];
   const Page = route?.el || NotFound;
@@ -55,12 +60,22 @@ export default function App() {
   return (
     <>
       <Loader />
-      <Logo3D active={clean === '/'} />
-      <Nav />
-      <main className="over" key={clean}>
-        <div className="route-fade"><Page /></div>
-      </main>
-      <Footer />
+      <div id="site-root">
+        <Logo3D active={clean === '/'} />
+        <Nav />
+        <main className="over" key={clean}>
+          <div className="route-fade"><Page /></div>
+        </main>
+        <Footer />
+      </div>
+      <LaunchGate />
+      <PromoPopup />
+      <Decor />
+      {settings.preview && !locked && settings.launch.enabled && new Date(settings.launch.at).getTime() > Date.now() && (
+        <div className="fixed right-3 bottom-3 z-[96] glass rounded-full px-4 h-10 inline-flex items-center gap-2 text-[13px] text-silver">
+          <span className="live-dot" />Preview: visitors still see the countdown
+        </div>
+      )}
       {MOCK && (
         <a href="./admin/index.html" className="fixed left-3 bottom-3 z-[60] glass rounded-full px-4 h-10 inline-flex items-center gap-2 text-[13px] text-silver hover:text-ink" title="Demo preview only, not part of the live website">
           <span className="w-2 h-2 rounded-full bg-gradient-to-br from-indigo to-blue" />Admin demo
