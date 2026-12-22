@@ -41,12 +41,49 @@ html.light .promo-card { background: #fff; box-shadow: 0 30px 80px rgba(16,24,40
 
 /* ---------- seasonal decorations ---------- */
 .decor-snow { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
-.decor-lights { position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 96; pointer-events: none; }
-.decor-wire { position: absolute; inset: 0; width: 100%; height: 22px; }
-.decor-lights .bulb { position: absolute; top: 9px; width: 9px; height: 14px; margin-left: -4.5px; border-radius: 50% 50% 45% 45%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: twinkle 1.8s ease-in-out infinite; }
-.decor-lights .bulb::before { content: ""; position: absolute; top: -4px; left: 2px; width: 5px; height: 5px; border-radius: 1px; background: #2b2f3d; }
-.decor-banner { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 96; display: inline-flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); padding: 9px 10px 9px 16px; border-radius: 99px; font-size: 13.5px;
-  background: linear-gradient(100deg, rgba(200,30,60,.92), rgba(18,120,80,.92)); color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
-.decor-banner button { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); font-size: 12px; }
-@keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .35; box-shadow: 0 0 4px 1px var(--c); } }
-@media (prefers-reduced-motion: reduce) { .decor-lights .bulb, .cd-num, .cd-sep, .launch-logo { animation: none; } }
+.decor-lights { position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 96; pointer-events: none; }
+.decor-wire { position: absolute; left: 0; top: 0; overflow: visible; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+.c9 { position: absolute; width: 12px; height: 23px; margin-left: -6px; transform-origin: 50% 0; transform: rotate(var(--r)); }
+.c9-socket { position: absolute; top: 0; left: 3px; width: 6px; height: 7px; border-radius: 2px 2px 1px 1px; background: linear-gradient(90deg, #12261a, #2f5a3b 45%, #12261a); }
+.c9-glass { position: absolute; top: 6px; left: 0; width: 12px; height: 17px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background: radial-gradient(circle at 36% 28%, #fff 0 9%, var(--c) 38%, color-mix(in srgb, var(--c) 55%, #000) 100%);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--c) 75%, transparent), 0 6px 22px 8px color-mix(in srgb, var(--c) 32%, transparent);
+  animation: c9glow var(--du, 2.2s) ease-in-out var(--dl, 0s) infinite; }
+@keyframes c9glow { 0%,100% { filter: brightness(1.12) saturate(1.1); } 50% { filter: brightness(.6) saturate(.9); box-shadow: 0 0 4px 1px color-mix(in srgb, var(--c) 50%, transparent); } }
+.decor-scene { position: fixed; right: 14px; bottom: 4px; z-index: 94; pointer-events: none; display: flex; align-items: flex-end; gap: 0; filter: drop-shadow(0 10px 24px rgba(0,0,0,.45)); }
+.decor-tree { width: 150px; height: 189px; }
+.decor-snowman { width: 100px; height: 142px; margin-right: -14px; position: relative; z-index: 1; }
+.decor-snowman .sm-arm-l { transform-origin: 38px 86px; animation: wave 2.4s ease-in-out infinite; }
+@keyframes wave { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
+.decor-tree .tw { animation: twinkle 1.6s ease-in-out infinite; }
+.decor-tree .star { transform-origin: 100px 28px; animation: starPulse 2.6s ease-in-out infinite; }
+.decor-tree .star-glow { transform-origin: 100px 27px; animation: starGlow 2.6s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes starPulse { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.08) rotate(6deg); } }
+@keyframes starGlow { 0%,100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.25); } }
+.decor-bauble { position: fixed; top: 0; z-index: 94; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; transform-origin: 50% 0; animation: swing 4.5s ease-in-out infinite; }
+.decor-bauble::before { content: ""; flex: 1; width: 1.5px; background: linear-gradient(#b8933a, #f3c64a); }
+@keyframes swing { 0%,100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+.greet { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 96; display: flex; align-items: center; gap: 14px; width: min(520px, calc(100% - 24px)); padding: 14px 14px 14px 16px; border-radius: 20px; overflow: hidden;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(227,38,47,.35), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(31,138,76,.38), transparent 55%), linear-gradient(135deg, #1a0d12, #0d1a14);
+  border: 1px solid rgba(243,198,74,.55); box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04), 0 0 40px rgba(243,198,74,.15); animation: greetIn .8s cubic-bezier(.2,.8,.2,1) both; }
+.greet-holly { flex: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+.greet-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #f3c64a; }
+.greet-text { font-family: var(--font-display); font-size: 17px; line-height: 1.3; margin-top: 3px; letter-spacing: -.01em;
+  background: linear-gradient(100deg, #fff6d6, #f3c64a 45%, #fff 70%, #f3c64a); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: run 6s linear infinite; }
+.greet button { margin-left: auto; flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.12); font-size: 12px; pointer-events: auto; }
+.greet button:hover { background: rgba(255,255,255,.22); }
+.greet-spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px #f3c64a; animation: spark 2.4s ease-in-out infinite; pointer-events: none; }
+.greet-spark.s1 { top: 10px; left: 38%; } .greet-spark.s2 { bottom: 12px; left: 62%; animation-delay: .8s; } .greet-spark.s3 { top: 16px; right: 60px; animation-delay: 1.6s; }
+@keyframes spark { 0%,100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes greetIn { from { opacity: 0; transform: translate(-50%, 30px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+html.light .greet-text { color: transparent; }
+@media (max-width: 640px) {
+  .decor-scene { right: auto; left: 4px; }
+  .decor-tree { width: 86px; height: 108px; }
+  .decor-snowman { width: 60px; height: 85px; margin-right: -8px; }
+  .greet { bottom: 10px; gap: 10px; padding: 11px 10px 11px 12px; }
+  .greet-holly { width: 34px; height: 29px; }
+  .greet-text { font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .greet-text, .greet-spark, .decor-snowman .sm-arm-l, .c9-glass, .decor-tree .tw, .decor-tree .star, .decor-tree .star-glow, .decor-bauble, .cd-num, .cd-sep, .launch-logo { animation: none; } }
