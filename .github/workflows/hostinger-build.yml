@@ -39,21 +39,33 @@ jobs:
           npm run build
 
       - name: Publish built files
+        env:
+          # Commits Hostinger already has checked out. New builds are stacked on top of them
+          # (once), so Hostinger's "git pull" can always fast-forward.
+          SITE_BASE: f6796e78e15b1f5c9b4d68ca17bc2af6203b9f56
+          ADMIN_BASE: 79df45c60a699dee5a0102fce9201412e4ca2e5b
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
           publish() {
-            src="$1"; branch="$2"
+            src="$GITHUB_WORKSPACE/$1"; branch="$2"; base="$3"
             # Hide the .git folder that Hostinger's pull leaves in the web root.
             printf '\n# Never serve the Git folder\nRedirectMatch 404 /\\.git\n' >> "$src/.htaccess"
-            tmp=$(mktemp -d)
-            cp -a "$src/." "$tmp/"
-            cd "$tmp"
-            git init -q -b "$branch"
+            tmp=$(mktemp -d); cd "$tmp"; git init -q
+            tip=""
+            if git fetch -q "$url" "$branch" 2>/dev/null; then tip=$(git rev-parse FETCH_HEAD); fi
+            parent="$tip"
+            if [ -n "$base" ] && git fetch -q "$url" "$base" 2>/dev/null && git cat-file -e "$base^{commit}" 2>/dev/null; then
+              if [ -z "$tip" ] || ! git merge-base --is-ancestor "$base" "$tip"; then parent="$base"; fi
+            fi
+            echo "$branch: tip=${tip:-none} parent=${parent:-none}"
+            if [ -n "$parent" ]; then git checkout -q --detach "$parent"; git rm -rq --ignore-unmatch . ; fi
+            cp -a "$src/." .
             git add -A
-            git commit -q -m "Build from ${GITHUB_SHA::7}"
-            git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "$branch:$branch"
+            git commit -q --allow-empty -m "Build from ${GITHUB_SHA::7}"
+            git push -q -f "$url" "HEAD:refs/heads/$branch"
             cd "$GITHUB_WORKSPACE"
           }
-          publish client/dist site-live
-          publish admin/dist admin-live
+          publish client/dist site-live "$SITE_BASE"
+          publish admin/dist admin-live "$ADMIN_BASE"
