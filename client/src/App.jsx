@@ -19,7 +19,7 @@ import Decor from './components/Decor.jsx';
 import { useSettings } from './lib/settings.jsx';
 
 const ROUTES = {
-  '/': { el: Home, title: 'DevHusTech | Web Development Studio' },
+  '/': { el: Home, title: 'DevHusTech | Web Development' },
   '/about': { el: About, title: 'About | DevHusTech' },
   '/services': { el: Services, title: 'Services & Pricing | DevHusTech' },
   '/contact': { el: Contact, title: 'Contact | DevHusTech' },
