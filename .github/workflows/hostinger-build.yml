@@ -1,0 +1,59 @@
+# Builds the website and the admin panel on every push to main and publishes the built files
+# to two branches that Hostinger pulls from:
+#   site-live  -> devhustech.com
+#   admin-live -> admin.devhustech.com
+name: Build for Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths: ['client/**', 'admin/**', '.github/workflows/hostinger-build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build website
+        working-directory: client
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Build admin panel
+        working-directory: admin
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Publish built files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          publish() {
+            src="$1"; branch="$2"
+            # Hide the .git folder that Hostinger's pull leaves in the web root.
+            printf '\n# Never serve the Git folder\nRedirectMatch 404 /\\.git\n' >> "$src/.htaccess"
+            tmp=$(mktemp -d)
+            cp -a "$src/." "$tmp/"
+            cd "$tmp"
+            git init -q -b "$branch"
+            git add -A
+            git commit -q -m "Build from ${GITHUB_SHA::7}"
+            git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "$branch:$branch"
+            cd "$GITHUB_WORKSPACE"
+          }
+          publish client/dist site-live
+          publish admin/dist admin-live
