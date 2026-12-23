@@ -5,7 +5,7 @@ import Quote from '../models/Quote.js';
 import Service from '../models/Service.js';
 import { requireAdmin } from '../middleware/auth.js';
 import { asyncHandler, HttpError, isEmail, str } from '../utils/http.js';
-import { notifyNewQuote } from '../utils/mailer.js';
+import { notifyNewQuote, sendQuoteThanks } from '../utils/mailer.js';
 import { notifyWhatsApp } from '../utils/whatsapp.js';
 
 const router = Router();
@@ -61,7 +61,7 @@ router.post(
 
     const quote = await Quote.create(data);
 
-    // Tell the company: email (info@ + Gmail) and WhatsApp. Awaited (max ~8s) so it also completes on serverless hosts.
+    // Tell the company (email to devhustech@gmail.com + WhatsApp) and thank the visitor (email from info@devhustech.com). Awaited (max ~8s) so it also completes on serverless hosts.
     const billing = { monthly: 'Per month', 'one-time': 'One time', 'not-sure': 'Not sure yet' }[quote.billing];
     const wa = [
       `*New quote request* ${quote.reference}`,
@@ -73,7 +73,7 @@ router.post(
       `Query: ${quote.message.slice(0, 600)}`,
     ].join('\n');
     await Promise.race([
-      Promise.allSettled([notifyNewQuote(quote), notifyWhatsApp(wa)]),
+      Promise.allSettled([notifyNewQuote(quote), sendQuoteThanks(quote), notifyWhatsApp(wa)]),
       new Promise((r) => setTimeout(r, 8500)),
     ]);
     res.status(201).json({ ok: true, reference: quote.reference });
