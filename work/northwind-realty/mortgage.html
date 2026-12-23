@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mortgage calculator · Northwind Realty</title>
+<meta name="description" content="Monthly payment, total interest, loan balance over time and affordability. Concept property portal designed and built by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="mortgage">
+<main class="wrap" id="mort">
+  <nav class="crumbs"><a href="index.html">Home</a> / <span>Mortgage calculator</span></nav>
+  <div class="pagehead"><span class="eyebrow">Plan your purchase</span><h1>Mortgage calculator</h1><p>See your monthly payment, how much interest you would pay, and how much you could afford.</p></div>
+  <div class="mgrid">
+    <div class="mbox"><h3>Your loan</h3>
+      <div class="mrow"><label>Home price <b id="m-pv"></b></label><input type="range" id="m-p" min="100000" max="5000000" step="10000" value="950000"></div>
+      <div class="mrow"><label>Deposit <b id="m-dv"></b></label><input type="range" id="m-d" min="5" max="60" value="20"></div>
+      <div class="mrow"><label>Interest rate <b id="m-rv"></b></label><input type="range" id="m-r" min="1" max="10" step="0.1" value="5.2"></div>
+      <div class="mrow"><label>Term <b id="m-yv"></b></label><input type="range" id="m-y" min="5" max="35" step="5" value="30"></div>
+      <h3 style="margin-top:26px">Loan balance by year</h3><div class="bars" id="m-bars"></div>
+    </div>
+    <div>
+      <div class="mres"><small>Monthly payment</small><div class="big" id="m-out"></div>
+        <div class="split" id="m-split"></div><div class="legend"><span>■ Loan amount</span><span>■ Interest</span></div>
+        <div class="mlines"><div><span>Loan amount</span><b id="m-loan"></b></div><div><span>Total interest</span><b id="m-int"></b></div><div><span>Total cost incl. deposit</span><b id="m-tot"></b></div></div>
+      </div>
+      <div class="mbox afford"><h3>How much can I afford?</h3>
+        <div class="mrow"><label>Yearly household income</label><input type="number" id="a-inc" value="140000" min="0" step="1000" class="numin"></div>
+        <div class="mrow"><label>Other monthly debts</label><input type="number" id="a-debt" value="600" min="0" step="50" class="numin"></div>
+        <small class="mute">You could afford a home up to about</small><div class="big" id="a-out"></div><p class="small" id="a-sub"></p>
+        <a class="btn btn-n" id="a-link" style="margin-top:16px" href="listings.html">See homes in my budget →</a>
+      </div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:18px">Estimates only, for illustration. Not financial advice.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

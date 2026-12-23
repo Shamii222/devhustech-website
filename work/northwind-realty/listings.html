@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homes for sale and rent · Northwind Realty</title>
+<meta name="description" content="Search homes by area, type, bedrooms and price, with a live map. Concept property portal designed and built by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="listings">
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">Home</a> / <span>Listings</span></nav>
+  <div class="pagehead"><h1 id="ltitle">Homes for sale</h1></div>
+  <div class="filters">
+    <div class="seg" id="deal"><button data-v="buy" class="on">Buy</button><button data-v="rent">Rent</button></div>
+    <select id="f-city" aria-label="Area"><option value="">All areas</option></select>
+    <select id="f-type" aria-label="Type"><option value="">Any type</option><option>Villa</option><option>House</option><option>Townhouse</option><option>Apartment</option></select>
+    <select id="f-beds" aria-label="Bedrooms"><option value="0">Any beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select>
+    <div class="range">Max <input type="range" id="f-max"><b id="f-max-l">Any</b></div>
+    <select id="f-sort" aria-label="Sort"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="size">Largest</option></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="layout"><div class="cards" id="cards"></div><div class="map" id="map"><div class="map-note">Map is illustrative · tap a price</div></div></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

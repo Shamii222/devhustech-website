@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northwind Realty · Find a home that fits your life</title>
+<meta name="description" content="Northwind Realty: homes for sale and rent, free valuations, mortgage tools and local agents. Concept property portal designed and built by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <h1>Find a home that fits <em>your life</em>.</h1>
+    <p>Hand-picked homes, honest pricing and local agents who answer the phone. Search, save and book a viewing in minutes.</p>
+    <div class="hdeal" id="hdeal"><button class="on" data-v="buy">Buy</button><button data-v="rent">Rent</button></div>
+    <form class="search" action="listings.html">
+      <input type="hidden" name="deal" id="s-deal" value="buy">
+      <label><small>Location</small><select name="city" id="s-city"><option value="">All areas</option></select></label>
+      <label><small>Type</small><select name="type"><option value="">Any type</option><option>Villa</option><option>House</option><option>Townhouse</option><option>Apartment</option></select></label>
+      <label><small>Max price</small><select name="max" id="s-max"><option value="">Any</option><option value="750000">$750k</option><option value="1500000">$1.5M</option><option value="2500000">$2.5M</option></select></label>
+      <button class="btn btn-a" type="submit">Search homes</button>
+    </form>
+    <div class="hero-stats"><div><b>1,200+</b><span>homes sold</span></div><div><b>5</b><span>neighbourhoods</span></div><div><b>24h</b><span>viewing replies</span></div></div>
+  </div>
+</section>
+<section class="sec"><div class="wrap">
+  <div class="sec-h rv"><div><span class="eyebrow">Featured</span><h2>Homes worth a visit</h2></div><a class="btn btn-o" href="listings.html">See all homes →</a></div>
+  <div class="cards three" id="featured"></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h rv"><div><span class="eyebrow">Neighbourhoods</span><h2>Explore by area</h2></div></div>
+  <div class="hoods" id="hoods"></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h rv"><div><span class="eyebrow">Why Northwind</span><h2>Buying made simple</h2></div></div>
+  <div class="why">
+    <div class="rv"><i>✓</i><h3>Verified listings</h3><p>Every home is visited and checked by an agent before it goes live.</p></div>
+    <div class="rv"><i>$</i><h3>Honest pricing</h3><p>Price per sq ft and area data on every listing, no surprises.</p></div>
+    <div class="rv"><i>☎</i><h3>Real people</h3><p>A named local agent for every home who replies within a day.</p></div>
+    <div class="rv"><i>⌂</i><h3>All in one place</h3><p>Search, save, compare, book viewings and plan your mortgage.</p></div>
+  </div>
+</div></section>
+<section class="wrap"><div class="band rv">
+  <div><span class="eyebrow">Mortgage</span><h2>What would your monthly payment be?</h2><p>A quick estimate at 5.2% over 30 years. Open the full calculator for rates, terms and affordability.</p><a class="btn btn-a" style="margin-top:24px" href="mortgage.html">Open mortgage calculator →</a></div>
+  <div class="calc"><div class="row"><span>Home price</span><b id="hc-pv"></b></div><input type="range" id="hc-p" min="200000" max="4000000" step="10000" value="950000"><div class="row"><span>Deposit</span><b id="hc-dv"></b></div><input type="range" id="hc-d" min="5" max="50" value="20"><div class="monthly"><span>Monthly payment</span><b id="hc-m"></b></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec-h rv"><div><span class="eyebrow">Local experts</span><h2>Talk to a real person</h2></div><a class="btn btn-o" href="agents.html">All agents →</a></div>
+  <div class="agents" id="home-agents"></div>
+</div></section>
+<section class="wrap"><div class="sellband rv"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&q=75&auto=format&fit=crop" alt="House exterior" loading="lazy"><div><span class="eyebrow">Selling?</span><h2>Find out what your home is worth in 60 seconds.</h2><p>Get an instant online estimate, then book a free visit from a local valuer.</p><a class="btn btn-n" href="sell.html">Get a free valuation →</a></div></div></section>
+<script src="app.js"></script>
+</body>
+</html>

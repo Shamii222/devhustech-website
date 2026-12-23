@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book online · CareLine Clinic</title>
+<meta name="description" content="Book a CareLine appointment online in four quick steps. Concept clinic website by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="book">
+<section class="phero" style="padding-bottom:30px"><span class="eyebrow">Online booking</span><h1>Book in under a minute</h1><p>Four quick steps. You'll get a confirmation straight away.</p></section>
+<section class="wrap wizard" style="padding-bottom:20px">
+  <aside class="steps"><div class="step"><i>1</i>Service</div><div class="step"><i>2</i>Doctor</div><div class="step"><i>3</i>Date &amp; time</div><div class="step"><i>4</i>Your details</div><div class="sum" id="sum"></div></aside>
+  <div class="panel">
+    <div class="pane" id="p1"><h2>What do you need?</h2><p class="sub">Choose the type of visit.</p><div class="opts"></div></div>
+    <div class="pane" id="p2"><h2>Choose your doctor</h2><p class="sub">Or let us pick the first available.</p><div class="opts"></div></div>
+    <div class="pane" id="p3"><h2>Pick a day and time</h2><p class="sub">Next two weeks. Sundays closed.</p><div class="cal" id="cal"></div><div class="times" id="times"></div></div>
+    <div class="pane" id="p4"><h2>Your details</h2><p class="sub">So we can confirm your visit.</p><form id="pform" onsubmit="return false"><div class="two"><div class="f"><label>First name</label><input required></div><div class="f"><label>Last name</label><input required></div></div><div class="two"><div class="f"><label>Email</label><input id="pe" type="email" required></div><div class="f"><label>Phone</label><input type="tel" required></div></div><div class="f"><label>Anything we should know? (optional)</label><textarea></textarea></div><label style="display:flex;gap:10px;font-size:14px;color:var(--mute)"><input type="checkbox" required style="accent-color:var(--teal)"> I agree to be contacted about this appointment.</label></form></div>
+    <div class="pane" id="p5"></div>
+    <p class="err"></p>
+    <div class="nav-row"><button class="btn btn-w" id="back">← Back</button><button class="btn btn-t" id="next">Continue →</button></div>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

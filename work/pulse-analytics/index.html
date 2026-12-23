@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse · Product analytics that explain themselves</title>
+<meta name="description" content="Pulse: real-time product analytics for modern teams. A concept SaaS website designed and built by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070d;--bg2:#0b0d18;--card:#10132190;--line:rgba(255,255,255,.08);--text:#eef0ff;--mute:#8d93b3;--c1:#7c5cff;--c2:#22d3ee;--c3:#f472b6;--ok:#34d399;--grad:linear-gradient(100deg,#7c5cff,#22d3ee);--display:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.d{font-family:var(--display);letter-spacing:-.03em}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ribbon{background:#000;color:#8d93b3;font-size:12.5px;text-align:center;padding:8px 14px;position:relative;z-index:60}
+.ribbon a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:14.5px;transition:all .25s}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(124,92,255,.35)}.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(124,92,255,.5)}
+.btn-g{border:1px solid var(--line);background:rgba(255,255,255,.03)}.btn-g:hover{background:rgba(255,255,255,.07)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px 0 6px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;color:#c9cdea}
+.pill b{background:var(--grad);color:#fff;font-size:11px;padding:3px 8px;border-radius:99px}
+/* bg */
+.glow{position:absolute;pointer-events:none;filter:blur(90px);opacity:.55;border-radius:50%}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
+/* nav */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,7,13,.6);border-bottom:1px solid transparent;transition:border-color .3s}
+header.s{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;height:68px;gap:34px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:21px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--grad);display:grid;place-items:center}
+.menu{display:flex;gap:26px;font-size:14.5px;color:var(--mute)}
+.menu a:hover{color:var(--text)}
+.nav-r{margin-left:auto;display:flex;gap:10px}
+/* hero */
+.hero{position:relative;padding:90px 0 40px;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(44px,7vw,88px);line-height:1;margin:26px auto 22px;max-width:960px;font-weight:600}
+.hero p.lead{font-size:19px;color:var(--mute);max-width:600px;margin:0 auto}
+.hero-cta{display:flex;gap:12px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.trust{margin-top:18px;font-size:13px;color:var(--mute)}
+/* dashboard mock */
+.mock{position:relative;margin:70px auto 0;max-width:1080px;border-radius:20px;padding:1px;background:linear-gradient(160deg,rgba(124,92,255,.6),rgba(34,211,238,.25) 40%,rgba(255,255,255,.06));box-shadow:0 60px 140px rgba(124,92,255,.25);transform:perspective(1600px) rotateX(14deg) scale(.96);transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.mock.flat{transform:perspective(1600px) rotateX(0) scale(1)}
+.mock-in{background:#0a0c17;border-radius:19px;overflow:hidden;text-align:left}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:#2a2e45}
+.mock-bar span{margin-left:14px;font-size:12px;color:var(--mute)}
+.mock-body{display:grid;grid-template-columns:190px 1fr;min-height:440px}
+.side{border-right:1px solid var(--line);padding:16px 12px;font-size:13px;color:var(--mute)}
+.side div{padding:9px 12px;border-radius:9px;display:flex;gap:10px;align-items:center}
+.side div.on{background:rgba(124,92,255,.15);color:#fff}
+.side div i{width:14px;height:14px;border-radius:4px;background:currentColor;opacity:.5}
+.main{padding:20px;display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:min-content}
+.kpi{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{color:var(--mute);font-size:12px}
+.kpi b{display:block;font-family:var(--display);font-size:26px;margin-top:4px}
+.kpi em{font-style:normal;font-size:12px;color:var(--ok)}
+.chart-card{grid-column:span 3;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.chart-card canvas{width:100%;height:220px;display:block}
+.live{grid-column:span 1;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:12.5px;overflow:hidden}
+.live h5{font-size:12px;color:var(--mute);font-weight:500;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+.feed div{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;animation:in .5s}
+.feed span{color:var(--mute)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.float{position:absolute;background:rgba(16,19,33,.92);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:14px;padding:12px 14px;font-size:13px;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite}
+.float b{display:block;font-family:var(--display);font-size:20px}
+.f1{left:-46px;top:330px}.f2{right:-36px;top:60px;animation-delay:1.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* logos */
+.logos{padding:70px 0 30px;text-align:center;color:var(--mute);font-size:13px}
+.logo-row{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;margin-top:22px;opacity:.65}
+.logo-row span{font-family:var(--display);font-size:22px;font-weight:600;color:#c3c7e4;letter-spacing:-.02em}
+/* sections */
+.sec{padding:110px 0;position:relative}
+.head{text-align:center;max-width:720px;margin:0 auto 60px}
+.head h2{font-size:clamp(36px,5vw,58px);line-height:1.04;margin:16px 0}
+.head p{color:var(--mute);font-size:17px}
+.eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c2);font-weight:600}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.b{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.b:hover{border-color:rgba(124,92,255,.45);transform:translateY(-3px)}
+.b h3{font-family:var(--display);font-size:22px;margin-bottom:8px;letter-spacing:-.02em}
+.b p{color:var(--mute);font-size:14.5px}
+.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 2}.b5{grid-column:span 2}
+.viz{margin-top:24px;height:170px;position:relative}
+.funnel div{height:34px;border-radius:9px;margin-bottom:9px;background:var(--grad);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px;font-weight:600;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.ai{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13.5px}
+.ai q{display:block;color:#fff;margin-bottom:10px}
+.ai span{color:var(--mute)}
+.typing::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--c2)}
+@keyframes blink{50%{opacity:0}}
+.ring{width:150px;height:150px;margin:10px auto 0;border-radius:50%;background:conic-gradient(var(--c1) 0 62%,var(--c2) 62% 84%,var(--c3) 84% 100%);display:grid;place-items:center;mask:radial-gradient(circle,transparent 52%,#000 53%)}
+.legend{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:#7c5cff}
+.alerts div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:8px;font-size:13px}
+.alerts b{width:8px;height:8px;border-radius:50%}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:22px;padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-size:14px;color:var(--c2);display:block;margin-bottom:40px}
+.step h3{font-family:var(--display);font-size:22px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:14.5px}
+.step code{display:block;margin-top:18px;background:#05060b;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;color:#a5f3fc;white-space:pre-wrap}
+/* pricing */
+.toggle{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:99px;padding:4px;margin-top:24px;position:relative}
+.toggle button{height:38px;padding:0 20px;border-radius:99px;font-size:14px;color:var(--mute);position:relative;z-index:1;transition:color .3s}
+.toggle button.on{color:#fff}
+.toggle .k{position:absolute;top:4px;bottom:4px;border-radius:99px;background:var(--grad);transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.save{font-size:11px;background:rgba(52,211,153,.15);color:var(--ok);padding:2px 7px;border-radius:99px;margin-left:6px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:24px;padding:32px;background:var(--card);display:flex;flex-direction:column}
+.plan.hot{border-color:transparent;background:linear-gradient(#0d1020,#0d1020) padding-box,var(--grad) border-box;border:1px solid transparent;box-shadow:0 30px 80px rgba(124,92,255,.25);position:relative}
+.plan.hot::before{content:"Most popular";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px}
+.plan h3{font-family:var(--display);font-size:20px}
+.plan .amt{font-family:var(--display);font-size:52px;font-weight:600;margin:16px 0 4px;letter-spacing:-.04em}
+.plan .amt small{font-size:15px;color:var(--mute);font-weight:400;letter-spacing:0}
+.plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:10px;font-size:14.5px;color:#c9cdea}
+.plan li::before{content:"✓";color:var(--c2);margin-right:10px;font-weight:700}
+.plan .btn{margin-top:auto}
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;text-align:left;padding:22px 0;font-size:17px;font-weight:500;display:flex;justify-content:space-between;gap:20px}
+.q button i{font-style:normal;transition:transform .3s;color:var(--c2)}
+.q.open button i{transform:rotate(45deg)}
+.q div{max-height:0;overflow:hidden;transition:max-height .4s;color:var(--mute)}
+.q div p{padding-bottom:22px}
+/* cta */
+.cta{border-radius:30px;padding:80px 40px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(60% 120% at 50% 0%,rgba(124,92,255,.35),transparent),#0b0d18;border:1px solid var(--line)}
+.cta h2{font-size:clamp(36px,5vw,60px);line-height:1.04;margin-bottom:16px}
+.cta form{display:flex;gap:10px;max-width:460px;margin:30px auto 0}
+.cta input{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;padding:0 16px;font:inherit;outline:0}
+.cta input:focus{border-color:var(--c1)}
+footer{padding:60px 0 40px;color:var(--mute);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+footer a{color:#fff}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:980px){.menu{display:none}.mock-body{grid-template-columns:1fr}.side{display:none}.main{grid-template-columns:1fr 1fr}.chart-card,.live{grid-column:span 2}.bento{grid-template-columns:1fr}.b1,.b2,.b3,.b4,.b5{grid-column:auto}.steps,.prices{grid-template-columns:1fr}.float{display:none}.mock{transform:none}}
+@media(max-width:560px){.nav-r .btn-g{display:none}.cta form{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="ribbon">Concept project · Designed &amp; built by <a href="https://devhustech.vercel.app" target="_blank" rel="noopener">DevHusTech</a> · Demo SaaS product</div>
+<header><div class="wrap">
+  <a class="logo" href="#"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></i>Pulse</a>
+  <nav class="menu"><a href="#features">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <div class="nav-r"><a class="btn btn-g" href="dashboard.html">Live demo</a><a class="btn btn-p" href="#start">Start free</a></div>
+</div></header>
+
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="glow" style="width:520px;height:520px;background:#7c5cff;left:-120px;top:-80px"></div>
+  <div class="glow" style="width:460px;height:460px;background:#22d3ee;right:-120px;top:120px;opacity:.35"></div>
+  <div class="wrap" style="position:relative">
+    <a class="pill rv" href="#features"><b>New</b> Ask Pulse AI anything about your product →</a>
+    <h1 class="d rv">Analytics that <span class="grad">explain</span> what your users do.</h1>
+    <p class="lead rv">Pulse turns raw product events into clear answers in real time. Funnels, retention and AI summaries your whole team can read.</p>
+    <div class="hero-cta rv"><a class="btn btn-p" href="#start" style="height:52px;padding:0 26px">Start free, no card →</a><a class="btn btn-g" href="dashboard.html" style="height:52px;padding:0 26px">Open the live demo</a></div>
+    <p class="trust rv">Free up to 100k events / month · Setup in 5 minutes · GDPR-ready</p>
+
+    <div class="mock" id="mock">
+      <div class="float f1"><small style="color:var(--mute)">Conversion</small><b class="grad">+18.4%</b><small style="color:var(--ok)">vs last week</small></div>
+      <div class="float f2"><small style="color:var(--mute)">Active now</small><b id="active">1,284</b><small style="color:var(--mute)">users online</small></div>
+      <div class="mock-in">
+        <div class="mock-bar"><i></i><i></i><i></i><span>app.pulse.demo / overview</span></div>
+        <div class="mock-body">
+          <div class="side"><div class="on"><i></i>Overview</div><div><i></i>Funnels</div><div><i></i>Retention</div><div><i></i>Users</div><div><i></i>Pulse AI</div><div><i></i>Alerts</div></div>
+          <div class="main">
+            <div class="kpi"><small>Visitors</small><b data-n="48210">0</b><em>▲ 12.3%</em></div>
+            <div class="kpi"><small>Sign-ups</small><b data-n="3942">0</b><em>▲ 8.1%</em></div>
+            <div class="kpi"><small>Activation</small><b data-n="64" data-s="%">0</b><em>▲ 4.6%</em></div>
+            <div class="kpi"><small>MRR</small><b data-n="92400" data-p="$">0</b><em>▲ 15.2%</em></div>
+            <div class="chart-card"><small style="color:var(--mute);font-size:12px">Events · last 30 minutes</small><canvas id="hero-chart"></canvas></div>
+            <div class="live"><h5><span class="dot"></span>Live events</h5><div class="feed" id="feed"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logos"><div class="wrap">Trusted by product teams at fast-growing companies (concept names)
+  <div class="logo-row"><span>Northbeam</span><span>Lumora</span><span>Fieldly</span><span>Orbitly</span><span>Kestrel</span><span>Vaultic</span></div>
+</div></section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Product</span><h2 class="d">Everything you need to understand your product.</h2><p>From the first click to the renewal. One tool, one source of truth.</p></div>
+    <div class="bento">
+      <div class="b b1 rv"><h3>Funnels that show where users drop</h3><p>Build any funnel in seconds and see exactly which step loses people, by device, country or campaign.</p>
+        <div class="viz funnel"><div style="width:100%">Visited pricing<span>100%</span></div><div style="width:72%;animation-delay:.15s">Started trial<span>72%</span></div><div style="width:46%;animation-delay:.3s">Invited team<span>46%</span></div><div style="width:31%;animation-delay:.45s">Upgraded<span>31%</span></div></div></div>
+      <div class="b b2 rv"><h3>Pulse AI</h3><p>Ask in plain English. Get the chart and the why.</p>
+        <div class="viz"><div class="ai"><q>Why did sign-ups dip on Tuesday?</q><span class="typing" id="ai"></span></div></div></div>
+      <div class="b b3 rv"><h3>Traffic sources</h3><p>Know which channels bring users who stay.</p><div class="ring"></div><div class="legend"><span><i style="background:#7c5cff"></i>Organic</span><span><i style="background:#22d3ee"></i>Paid</span><span><i style="background:#f472b6"></i>Social</span></div></div>
+      <div class="b b4 rv"><h3>Retention heatmap</h3><p>See which cohorts keep coming back.</p><div class="viz heat" id="heat" style="height:auto"></div></div>
+      <div class="b b5 rv"><h3>Smart alerts</h3><p>Get pinged when something actually changes.</p><div class="viz alerts"><div><b style="background:#34d399"></b>Checkout conversion up 9%</div><div><b style="background:#f472b6"></b>Error spike on /signup</div><div><b style="background:#22d3ee"></b>New country: Japan trending</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">How it works</span><h2 class="d">Live in five minutes.</h2></div>
+    <div class="steps">
+      <div class="step rv"><h3>Add one snippet</h3><p>Paste our script or install the SDK. Works with any stack.</p><code>&lt;script src="pulse.js" data-key="pk_live"&gt;&lt;/script&gt;</code></div>
+      <div class="step rv"><h3>Track what matters</h3><p>Page views are automatic. Add custom events with one line.</p><code>pulse.track('Upgraded', { plan: 'Pro' })</code></div>
+      <div class="step rv"><h3>Get answers</h3><p>Dashboards fill in instantly. Share them with your team.</p><code>✓ 12,482 events received</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Pricing</span><h2 class="d">Simple pricing that grows with you.</h2>
+      <div class="toggle"><span class="k"></span><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly <span class="save">−20%</span></button></div></div>
+    <div class="prices">
+      <div class="plan rv"><h3>Starter</h3><p style="color:var(--mute);font-size:14px">For side projects and early teams</p><div class="amt">$0<small> / month</small></div><ul><li>100k events / month</li><li>3 dashboards</li><li>30-day history</li><li>Community support</li></ul><a class="btn btn-g" href="#start">Start free</a></div>
+      <div class="plan hot rv"><h3>Growth</h3><p style="color:var(--mute);font-size:14px">For products finding their market</p><div class="amt"><span data-m="49" data-y="39">$49</span><small> / month</small></div><ul><li>2M events / month</li><li>Unlimited dashboards</li><li>Pulse AI (500 questions)</li><li>Funnels &amp; retention</li><li>Email support</li></ul><a class="btn btn-p" href="#start">Start 14-day trial</a></div>
+      <div class="plan rv"><h3>Scale</h3><p style="color:var(--mute);font-size:14px">For teams with serious traffic</p><div class="amt"><span data-m="199" data-y="159">$199</span><small> / month</small></div><ul><li>20M events / month</li><li>Unlimited Pulse AI</li><li>SSO &amp; roles</li><li>Data warehouse sync</li><li>Priority support</li></ul><a class="btn btn-g" href="#start">Talk to sales</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">FAQ</span><h2 class="d">Questions, answered.</h2></div>
+    <div class="faq">
+      <div class="q"><button>Will Pulse slow down my website?<i>+</i></button><div><p>No. The script is under 6 KB, loads asynchronously and never blocks rendering.</p></div></div>
+      <div class="q"><button>Is it privacy friendly?<i>+</i></button><div><p>Yes. No cookies by default, data stored in your chosen region, and IPs are never kept.</p></div></div>
+      <div class="q"><button>Can I import data from another tool?<i>+</i></button><div><p>You can import historical events from CSV or connect your data warehouse on the Scale plan.</p></div></div>
+      <div class="q"><button>What happens when I pass my event limit?<i>+</i></button><div><p>We never stop tracking. We'll let you know and suggest the right plan before anything changes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start" style="padding-top:20px">
+  <div class="wrap"><div class="cta rv"><div class="grid-bg"></div><h2 class="d" style="position:relative">See your product clearly.<br><span class="grad">Start in 5 minutes.</span></h2><p style="color:var(--mute);position:relative">Free forever on the Starter plan. No credit card.</p>
+    <form id="start-form" style="position:relative"><input type="email" placeholder="you@company.com" required aria-label="Work email"><button class="btn btn-p" type="submit">Get started</button></form><p id="ok" style="margin-top:14px;min-height:22px;color:var(--ok);position:relative"></p></div></div>
+</section>
+<footer><div class="wrap"><span>© 2027 Pulse (concept product)</span><span>Website by <a href="https://devhustech.vercel.app" target="_blank" rel="noopener">DevHusTech</a></span></div></footer>
+
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+addEventListener('scroll', () => { $('header').classList.toggle('s', scrollY > 10); }, { passive: true });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+$$('.rv').forEach((el) => io.observe(el));
+// tilt-to-flat mock + counters
+const mock = $('#mock');
+new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { mock.classList.add('flat'); $$('[data-n]').forEach(countUp); } }), { threshold: .3 }).observe(mock);
+function countUp(el) { const to = +el.dataset.n, p = el.dataset.p || '', s = el.dataset.s || ''; const st = performance.now(); const f = (t) => { const k = Math.min(1, (t - st) / 1600), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = p + v.toLocaleString('en-US') + s; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+// live chart
+const cv = $('#hero-chart'), cx = cv.getContext('2d');
+let pts = Array.from({ length: 40 }, (_, i) => 60 + Math.sin(i / 4) * 18 + Math.random() * 14);
+function draw() {
+  const dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr; cx.scale(dpr, dpr);
+  cx.clearRect(0, 0, w, h);
+  cx.strokeStyle = 'rgba(255,255,255,.06)'; cx.lineWidth = 1;
+  for (let i = 1; i < 4; i++) { cx.beginPath(); cx.moveTo(0, h * i / 4); cx.lineTo(w, h * i / 4); cx.stroke(); }
+  const max = 110, step = w / (pts.length - 1), y = (v) => h - (v / max) * h;
+  const g = cx.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#7c5cff'); g.addColorStop(1, '#22d3ee');
+  const fill = cx.createLinearGradient(0, 0, 0, h); fill.addColorStop(0, 'rgba(124,92,255,.35)'); fill.addColorStop(1, 'rgba(124,92,255,0)');
+  cx.beginPath(); pts.forEach((v, i) => { const X = i * step, Y = y(v); if (!i) cx.moveTo(X, Y); else { const pX = (i - 1) * step, pY = y(pts[i - 1]); cx.bezierCurveTo((pX + X) / 2, pY, (pX + X) / 2, Y, X, Y); } });
+  cx.strokeStyle = g; cx.lineWidth = 2.5; cx.stroke();
+  cx.lineTo(w, h); cx.lineTo(0, h); cx.closePath(); cx.fillStyle = fill; cx.fill();
+  const lx = w, ly = y(pts[pts.length - 1]); cx.beginPath(); cx.arc(lx - 3, ly, 4, 0, 7); cx.fillStyle = '#22d3ee'; cx.fill();
+}
+draw(); addEventListener('resize', draw);
+setInterval(() => { pts.push(Math.max(20, Math.min(105, pts[pts.length - 1] + (Math.random() - .45) * 16))); pts.shift(); draw(); }, 1200);
+// feed
+const EV = [['Signed up', '🇺🇸 Austin'], ['Upgraded to Pro', '🇬🇧 London'], ['Invited 3 teammates', '🇩🇪 Berlin'], ['Created dashboard', '🇦🇪 Dubai'], ['Viewed pricing', '🇨🇦 Toronto'], ['Started trial', '🇯🇵 Tokyo'], ['Connected Stripe', '🇦🇺 Sydney'], ['Exported report', '🇳🇱 Amsterdam']];
+const feed = $('#feed');
+function addEv() { const e = EV[Math.random() * EV.length | 0]; const d = document.createElement('div'); d.innerHTML = `<b style="font-weight:500">${e[0]}</b><span>${e[1]}</span>`; feed.prepend(d); while (feed.children.length > 6) feed.lastChild.remove(); const a = $('#active'); a.textContent = (1200 + Math.random() * 180 | 0).toLocaleString('en-US'); }
+for (let i = 0; i < 6; i++) addEv(); setInterval(addEv, 1800);
+// AI typing
+const ans = 'Sign-ups fell 14% on Tuesday because the Google Ads campaign paused at 9:02 am. Organic and social stayed flat. Resuming the campaign should recover ~210 sign-ups a day.';
+let ai = 0; const aiEl = $('#ai');
+new IntersectionObserver((es) => { if (es[0].isIntersecting && !ai) { const t = setInterval(() => { aiEl.textContent = ans.slice(0, ++ai); if (ai >= ans.length) clearInterval(t); }, 22); } }).observe(aiEl);
+// heatmap
+$('#heat').innerHTML = Array.from({ length: 70 }, (_, i) => { const row = i / 14 | 0, col = i % 14; const v = Math.max(.08, 1 - col * .06 - row * .05 + Math.random() * .1); return `<i style="opacity:${v.toFixed(2)}"></i>`; }).join('');
+// pricing toggle
+const k = $('.toggle .k');
+function setK(b) { k.style.left = b.offsetLeft + 'px'; k.style.width = b.offsetWidth + 'px'; }
+setK($('.toggle .on'));
+$$('.toggle button').forEach((b) => b.onclick = () => { $$('.toggle button').forEach((x) => x.classList.toggle('on', x === b)); setK(b); $$('[data-m]').forEach((s) => { s.textContent = '$' + s.dataset[b.dataset.b === 'y' ? 'y' : 'm']; }); });
+// faq
+$$('.q button').forEach((b) => b.onclick = () => { const q = b.parentElement, d = q.querySelector('div'); const open = q.classList.toggle('open'); d.style.maxHeight = open ? d.scrollHeight + 'px' : 0; });
+// cta
+$('#start-form').onsubmit = (e) => { e.preventDefault(); $('#ok').textContent = '✓ Workspace created (demo). Opening the live dashboard...'; setTimeout(() => location.href = 'dashboard.html', 1400); };
+</script>
+</body>
+</html>

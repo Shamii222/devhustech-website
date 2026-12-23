@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My account · Kora</title>
+<meta name="description" content="Orders, saved pieces and account details. Concept e-commerce store by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="account">
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">Home</a> / <span>My account</span></nav>
+  <div class="phead"><div><span class="eyebrow">My account</span><h1 class="serif" id="hello">Hi there</h1></div><p>Demo account: orders and saved pieces are stored in this browser only.</p></div>
+  <div class="acct">
+    <nav class="tabs"><button data-tab="orders">Orders <em id="orders-n">0</em></button><button data-tab="saved">Saved <em id="saved-n">0</em></button><button data-tab="details">Details</button><a href="track.html" style="padding:14px 18px;font-size:15px;color:var(--mute)">Track an order →</a></nav>
+    <div>
+      <section class="tab" id="tab-orders"><h2 class="serif" style="font-size:32px;margin-bottom:10px">Your orders</h2><div id="orders-list"></div></section>
+      <section class="tab" id="tab-saved"><h2 class="serif" style="font-size:32px;margin-bottom:20px">Saved pieces</h2><div class="grid" id="saved-grid"></div></section>
+      <section class="tab" id="tab-details"><h2 class="serif" style="font-size:32px;margin-bottom:20px">Your details</h2>
+        <form id="details-form" style="max-width:520px"><div class="field"><label for="d-name">Name</label><input id="d-name"></div><div class="field"><label for="d-email">Email</label><input id="d-email" type="email"></div><div class="field"><label for="d-city">City</label><input id="d-city"></div><label class="fl"><input type="checkbox" checked><span>Send me new drops and studio stories</span></label><button class="btn btn-dark" style="margin-top:16px">Save details</button></form></section>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

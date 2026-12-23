@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · Kora</title>
+<meta name="description" content="Three-step demo checkout: details, delivery and review. Concept e-commerce store by DevHusTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="checkout">
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">Home</a> / <a href="cart.html">Bag</a> / <span>Checkout</span></nav>
+  <div id="co-main" class="co" style="padding-top:10px">
+    <div>
+      <h1 class="serif">Checkout</h1>
+      <div class="co-steps"><span data-goto="1">1. Details</span><span data-goto="2">2. Delivery</span><span data-goto="3">3. Review &amp; pay</span></div>
+      <div class="co-step">
+        <h3>Contact</h3>
+        <div class="field"><label for="em">Email</label><input id="em" type="email" required placeholder="you@example.com"></div>
+        <h3>Shipping address</h3>
+        <div class="two"><div class="field"><label for="fn">First name</label><input id="fn" required></div><div class="field"><label for="ln">Last name</label><input id="ln" required></div></div>
+        <div class="field"><label for="ad">Address</label><input id="ad" required placeholder="Street and number"></div>
+        <div class="two"><div class="field"><label for="ci">City</label><input id="ci" required></div><div class="field"><label for="pc">Postcode</label><input id="pc" required></div></div>
+        <div class="field"><label for="co">Country</label><select id="co"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Germany</option><option>United Arab Emirates</option><option>Portugal</option><option>Other</option></select></div>
+        <div class="co-nav"><a class="btn btn-line" href="cart.html">← Back to bag</a><button class="btn btn-dark" type="button" data-next>Continue to delivery</button></div>
+      </div>
+      <div class="co-step">
+        <h3>Delivery method</h3>
+        <label class="ship-opt"><input type="radio" name="ship" value="standard" checked><span>Standard<small>3–5 working days</small></span><b data-cost="standard"></b></label>
+        <label class="ship-opt"><input type="radio" name="ship" value="express"><span>Express<small>1–2 working days</small></span><b data-cost="express"></b></label>
+        <div class="co-nav"><button class="btn btn-line" type="button" data-back>← Back</button><button class="btn btn-dark" type="button" data-next>Continue to review</button></div>
+      </div>
+      <div class="co-step">
+        <h3>Review</h3>
+        <div class="review" id="review"></div>
+        <h3>Payment method (demo)</h3>
+        <div class="pay"><label><input type="radio" name="pay" value="Card" checked> Card (Visa, Mastercard, Amex)</label><label><input type="radio" name="pay" value="PayPal"> PayPal</label><label><input type="radio" name="pay" value="Wallet"> Apple Pay / Google Pay</label></div>
+        <p class="small" style="margin-top:10px">Demo store: no payment details are asked for or collected.</p>
+        <div class="co-nav"><button class="btn btn-line" type="button" data-back>← Back</button><button class="btn btn-dark" type="button" id="place">Place demo order</button></div>
+      </div>
+    </div>
+    <aside class="summary"><h3 style="margin-top:0">Order summary</h3><div class="sum-items"></div><div style="margin-top:18px" id="co-totals"></div></aside>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
