@@ -54,7 +54,7 @@ export async function notifyNewQuote(q) {
   }
 }
 
-const SITE_URL = 'https://devhustech.vercel.app';
+const SITE_URL = 'https://devhustech.com';
 const WHATSAPP = 'https://wa.me/27792974487';
 const INSTAGRAM = 'https://www.instagram.com/dev_hustech/';
 const LINKEDIN = 'https://www.linkedin.com/in/devhus-tech-447981457/';
@@ -124,7 +124,7 @@ ${step(1, 'We review your brief.')}${step(2, 'We reply to this email with a clea
 <tr><td style="padding:28px 32px 26px">
 <p style="margin:0;color:#c9cfdc;font-size:14px;line-height:1.6">Kind regards,<br><b style="color:#ffffff">The DevHusTech team</b></p>
 <div style="border-top:1px solid #1f2433;margin-top:22px;padding-top:16px;font-size:12px;color:#6b7280;line-height:1.7">
-<a href="${SITE_URL}" style="color:#8b93a7;text-decoration:none">devhustech.vercel.app</a> &nbsp;·&nbsp;
+<a href="${SITE_URL}" style="color:#8b93a7;text-decoration:none">devhustech.com</a> &nbsp;·&nbsp;
 <a href="mailto:info@devhustech.com" style="color:#8b93a7;text-decoration:none">info@devhustech.com</a> &nbsp;·&nbsp;
 <a href="${INSTAGRAM}" style="color:#8b93a7;text-decoration:none">Instagram</a> &nbsp;·&nbsp;
 <a href="${LINKEDIN}" style="color:#8b93a7;text-decoration:none">LinkedIn</a><br>
