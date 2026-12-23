@@ -17,7 +17,7 @@ export default function Services() {
       <section className="px-5 md:px-10 pt-36 md:pt-40 pb-12 md:pb-14">
         <p className="mono text-silver eyebrow mb-7 rise">Services</p>
         <Split as="h1" className="display d-xl max-w-[15ch]">Everything your website needs, in one place.</Split>
-        <p className="mt-7 text-[16px] md:text-[17px] text-silver/90 max-w-2xl rise">Pick the size of website that fits your goals, add hosting, backend or a domain if you need them, and let us handle maintenance. Pay per month or one time, your choice.</p>
+        <p className="mt-7 text-[16px] md:text-[17px] text-silver/90 max-w-2xl rise">Pick the package that fits your goals. Hosting and SSL are included in every plan. Pay per month or one time, your choice.</p>
       </section>
 
       {/* sticky billing switch so prices can be compared while scrolling */}
