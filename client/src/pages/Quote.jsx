@@ -97,8 +97,8 @@ export default function Quote() {
         <ul className="mt-10 grid gap-3 text-silver/90 rise">
           <li className="flex gap-3"><span className="text-indigo">✓</span> Single-page, moderate or business-level websites</li>
           <li className="flex gap-3"><span className="text-indigo">✓</span> Revamps of existing websites</li>
-          <li className="flex gap-3"><span className="text-indigo">✓</span> Optional hosting, backend and domain</li>
-          <li className="flex gap-3"><span className="text-indigo">✓</span> Maintenance included</li>
+          <li className="flex gap-3"><span className="text-indigo">✓</span> Hosting & SSL included in every plan</li>
+          <li className="flex gap-3"><span className="text-indigo">✓</span> Domain included on monthly plans</li>
         </ul>
         <div className="mt-10 grid gap-2 text-silver rise">
           <p className="mono text-mute mb-1">Prefer to talk?</p>

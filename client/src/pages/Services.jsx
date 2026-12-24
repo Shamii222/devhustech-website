@@ -24,7 +24,7 @@ export default function Services() {
       <div className="sticky top-[88px] md:top-[100px] z-30 px-5 md:px-10 pb-6 pointer-events-none">
         <div className="pointer-events-auto inline-flex flex-wrap items-center gap-3 glass rounded-full p-1.5 pr-4">
           <BillingToggle className="!border-0 !bg-transparent !p-0" />
-          <span className="mono text-mute hidden sm:inline">{billing === 'monthly' ? 'Monthly plans include hosting & care' : 'Pay once for the build'}</span>
+          <span className="mono text-mute hidden sm:inline">{billing === 'monthly' ? 'Domain, hosting & SSL included' : 'Hosting & SSL included · domain not included'}</span>
         </div>
       </div>
 

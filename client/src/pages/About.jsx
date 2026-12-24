@@ -9,8 +9,8 @@ export default function About() {
         <p className="mono text-silver eyebrow mb-7 rise">About DevHusTech</p>
         <Split as="h1" className="display d-xl max-w-[16ch]">We build websites and stay to look after them.</Split>
         <div className="mt-12 grid md:grid-cols-2 gap-8 md:gap-10 max-w-6xl">
-          <p className="text-[16px] md:text-[17px] text-silver/90 leading-relaxed rise">DevHusTech is a web development company. We plan, design and develop complete websites for businesses of every size: a focused single-page site, a moderate multi-page website, or a business-level platform with backend, hosting and domain set up for you.</p>
-          <p className="text-[16px] md:text-[17px] text-silver/90 leading-relaxed rise">Already have a website? We revamp it with a new design, faster code and a better structure. If your project needs a specific technology or framework, we work on that too. And maintenance is included, so your site stays secure and up to date after launch.</p>
+          <p className="text-[16px] md:text-[17px] text-silver/90 leading-relaxed rise">DevHusTech is a web development company. We plan, design and develop complete websites for businesses of every size: a focused single-page site, a moderate multi-page website, or a business-level platform with backend and hosting set up for you.</p>
+          <p className="text-[16px] md:text-[17px] text-silver/90 leading-relaxed rise">Already have a website? We revamp it with a new design, faster code and a better structure. If your project needs a specific technology or framework, we work on that too. Hosting and SSL are included in every plan, and monthly plans add regular content updates, so your site stays secure and up to date after launch.</p>
         </div>
       </section>
       <section className="px-5 md:px-10 py-12 md:py-16">

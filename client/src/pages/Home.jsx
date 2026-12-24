@@ -104,7 +104,7 @@ export default function Home() {
           </div>
           <div className="mt-12 md:mt-14 flex flex-wrap gap-x-10 gap-y-4 rise">
             <div><p className="font-display text-xl md:text-2xl">Single-page → Business</p><p className="mono text-mute mt-1">Every size of website</p></div>
-            <div><p className="font-display text-xl md:text-2xl">Maintenance included</p><p className="mono text-mute mt-1">We stay after launch</p></div>
+            <div><p className="font-display text-xl md:text-2xl">Hosting & SSL included</p><p className="mono text-mute mt-1">In every plan</p></div>
           </div>
         </div>
         <a href="#h-statement" onClick={(e) => { e.preventDefault(); document.getElementById('h-statement')?.scrollIntoView({ behavior: 'smooth' }); }} className="hidden md:flex absolute left-10 bottom-6 mono text-mute hover:text-ink items-center gap-3"><span className="animate-bounce">↓</span> Scroll to discover</a>
@@ -116,7 +116,7 @@ export default function Home() {
           <p className="mono text-silver eyebrow mb-8 rise">01 / Who we are</p>
           <Split className="display d-lg">From a single landing page to a full business platform. Designed, built and looked after by one team.</Split>
           <div className="mt-10 max-w-[440px] rise">
-            <p className="text-silver/90 leading-relaxed">New website or a revamp of the one you already have, hosting, backend and domain if you want them, and maintenance as standard. Pay once, or spread it into a monthly plan.</p>
+            <p className="text-silver/90 leading-relaxed">New website or a revamp of the one you already have, with hosting and SSL included in every plan. Pay once, or choose a monthly plan that also includes your domain and content updates.</p>
             <Link to="/about" className="btn btn-ghost mt-7">About DevHusTech</Link>
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function Home() {
           <div className="lg:col-span-5">
             <p className="mono text-silver eyebrow mb-6 rise">06 / Why DevHusTech</p>
             <Split className="display d-lg">Launch is the start, not the end.</Split>
-            <p className="mt-6 text-silver/85 max-w-md rise">Every website we build comes with maintenance included: updates, fixes and small changes, so your site keeps working long after go-live.</p>
+            <p className="mt-6 text-silver/85 max-w-md rise">Every plan includes hosting and an SSL certificate, and monthly plans add content updates each month, so your site keeps working long after go-live.</p>
           </div>
           <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
             {WHY.map(([n, d], i) => (
