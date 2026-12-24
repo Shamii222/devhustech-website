@@ -20,10 +20,10 @@ import { useSettings } from './lib/settings.jsx';
 
 const ROUTES = {
   '/': { el: Home, title: 'DevHusTech | Web Development' },
-  '/about': { el: About, title: 'About | DevHusTech' },
-  '/services': { el: Services, title: 'Services & Pricing | DevHusTech' },
-  '/contact': { el: Contact, title: 'Contact | DevHusTech' },
-  '/quote': { el: Quote, title: 'Get a Quote | DevHusTech' },
+  '/about': { el: About, title: 'About DevHusTech | Web Design & Development' },
+  '/services': { el: Services, title: 'Website Packages & Pricing | DevHusTech' },
+  '/contact': { el: Contact, title: 'Contact DevHusTech | Web Development' },
+  '/quote': { el: Quote, title: 'Get a Free Website Quote | DevHusTech' },
 };
 
 export default function App() {
