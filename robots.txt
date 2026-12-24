@@ -1,0 +1,3 @@
+# The admin panel is private: search engines may read it (so they see this rule) but must not list it.
+User-agent: *
+Allow: /
