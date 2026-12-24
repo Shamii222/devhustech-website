@@ -1,0 +1,4 @@
+# Demo projects: visitors can open them, but search engines should not list them as real businesses.
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, follow"
+</IfModule>
