@@ -1,8 +1,20 @@
-# Single-page app: send every path that is not a real file or folder to index.html
+# devhustech.com
 Options -MultiViews
 RewriteEngine On
 RewriteBase /
+
+# One address for search engines: www.devhustech.com -> devhustech.com
+RewriteCond %{HTTP_HOST} ^www\.devhustech\.com$ [NC]
+RewriteRule ^(.*)$ https://devhustech.com/$1 [R=301,L]
+
 RewriteRule ^index\.html$ - [L]
+
+# Pages with their own HTML file (about.html, services.html ...) served at /about, /services ...
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Single-page app: every other path that is not a real file or folder goes to index.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.html [L]
