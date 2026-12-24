@@ -6,6 +6,22 @@
     <title>DevHusTech | Web Development</title>
     <meta name="description" content="DevHusTech designs, builds, hosts and maintains websites: single-page, multi-page and business-level sites, revamps, backend, domains and ongoing maintenance." />
     <meta name="theme-color" content="#07080c" />
+    <!-- Google Analytics (visitor count): only on the live domain, loaded after the page so it never slows it down.
+         Page changes inside the site are counted by GA4's enhanced measurement (browser history events). -->
+    <script>
+      if (location.hostname === 'devhustech.com') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-LFW2FLGR1M');
+        addEventListener('load', function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LFW2FLGR1M';
+          document.head.appendChild(s);
+        });
+      }
+    </script>
     <link rel="icon" type="image/png" href="/logo-mark.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DevHusTech" />
