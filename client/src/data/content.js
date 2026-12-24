@@ -3,13 +3,13 @@ export const PROCESS = [
   ['Discover', 'We learn your goals, audience and the pages you need.'],
   ['Design', 'Layouts and visual direction you approve before we code.'],
   ['Build', 'Responsive development on the right stack, tested on every screen.'],
-  ['Launch', 'Domain, hosting and go-live handled with you.'],
-  ['Maintain', 'Updates, fixes and small changes, all included.'],
+  ['Launch', 'Hosting, SSL and go-live handled for you.'],
+  ['Maintain', 'Monthly plans include regular content updates after launch.'],
 ];
 
 export const WHY = [
-  ['Maintenance included', 'Updates, security patches and small edits after launch.'],
-  ['End-to-end', 'Design, development, hosting, backend and domain in one place.'],
+  ['Hosting & SSL included', 'Every plan includes hosting and an SSL certificate.'],
+  ['End-to-end', 'Design, development and hosting in one place. Domain included on monthly plans.'],
   ['Any size', 'From one page to a business platform, priced to the scope.'],
   ['Your technology', 'We adapt to the framework or language you need.'],
 ];
@@ -19,25 +19,25 @@ export const TECH = ['HTML & CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js
 export const VALUES = [
   ['Clarity', 'Plain language, clear scope and honest timelines. No surprises.'],
   ['Craft', 'Clean, responsive code and design that represents your business properly.'],
-  ['Care', 'Maintenance is part of every project. We stay with you after launch.'],
+  ['Care', 'Hosting and SSL in every plan, and content updates on monthly plans. We stay with you after launch.'],
 ];
 
 export const ABOUT_LIST = [
   'Single-page, moderate and business-level websites',
   'Revamps of existing websites',
-  'Hosting, backend and domain (optional)',
+  'Hosting & SSL included in every plan',
   'Work on any framework on demand',
-  'Maintenance included with every project',
+  'Content updates on monthly plans',
   'Responsive design for every screen',
   'Clean structure and SEO basics',
-  'Monthly plans or one-time pricing',
+  'Monthly plans (domain included) or one-time pricing',
 ];
 
 export const FAQ = [
   ['How much does a website cost?', 'Every service on this page shows its price per month or one time. Use the switch at the top. For custom projects, send a quote request and we’ll reply with a clear price and timeline.'],
-  ['What’s the difference between per month and one time?', 'One time means you pay once for the build. Per month spreads the cost into a monthly plan that also covers hosting and care, so there’s no large upfront payment.'],
-  ['Is maintenance really included?', 'Yes. Every website comes with maintenance: updates, fixes and small changes after launch.'],
-  ['Do I have to take hosting, backend or a domain from you?', 'No, they’re optional. We can set them up for you, or work with what you already have.'],
+  ['What’s the difference between per month and one time?', 'One time means you pay once for the build. Hosting and SSL are included, but the domain is not, so you register your own or use one you already have. Per month spreads the cost into a monthly plan with a one-time setup fee. Hosting, SSL and your domain are included, plus content updates on most plans.'],
+  ['What happens after launch?', 'Your website stays hosted with SSL on every plan. Monthly plans also include content updates each month. Each package shows how many.'],
+  ['Are hosting and a domain included?', 'Hosting and an SSL certificate are included in every plan. The domain is included on monthly plans. With a one-time payment the domain is not included, so you register your own or use one you already have.'],
   ['Can you redesign my existing website?', 'Yes, website revamps are one of our core services.'],
   ['Can you build with a specific framework?', 'Yes. Tell us the technology or framework you need and we’ll work on it.'],
 ];
