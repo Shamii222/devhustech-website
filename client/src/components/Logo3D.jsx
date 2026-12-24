@@ -39,6 +39,9 @@ export default function Logo3D({ active }) {
   const canvasRef = useRef(null);
   const activeRef = useRef(active);
   activeRef.current = active;
+  const wakeRef = useRef(null);
+  // the 3D logo only lives on the home page: visitors who land on another page don't download it until they open home
+  useEffect(() => { if (active && wakeRef.current) wakeRef.current(); }, [active]);
 
   useEffect(() => {
     let disposed = false;
@@ -46,11 +49,13 @@ export default function Logo3D({ active }) {
     const canvas = canvasRef.current;
 
     (async () => {
+      if (!activeRef.current) await new Promise((r) => { wakeRef.current = r; });
+      if (disposed) return;
       // download everything in parallel while the splash plays, but do no heavy work yet
       const img = new Image();
       img.src = ASSET('logo-mark.png');
       const [THREE, shape] = await Promise.all([
-        import('three'),
+        import('../lib/three-lite.js'),
         fetch(ASSET('logo-shape.json')).then((r) => r.json()),
         img.decode().catch(() => {}),
       ]);
