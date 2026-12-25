@@ -12,6 +12,8 @@ import Services from './pages/Services.jsx';
 import Contact from './pages/Contact.jsx';
 import Quote from './pages/Quote.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { InsightsList, InsightArticle } from './pages/Insights.jsx';
+import { findInsight } from './data/insights.js';
 import { MOCK } from './lib/env.js';
 import LaunchGate from './components/LaunchGate.jsx';
 import PromoPopup from './components/PromoPopup.jsx';
@@ -24,6 +26,14 @@ const ROUTES = {
   '/services': { el: Services, title: 'Website Packages & Pricing | DevHusTech' },
   '/contact': { el: Contact, title: 'Contact DevHusTech | Web Development' },
   '/quote': { el: Quote, title: 'Get a Free Website Quote | DevHusTech' },
+  '/insights': { el: InsightsList, title: 'Insights: Website Guides for South African Businesses | DevHusTech' },
+};
+
+// /insights/<slug> article pages
+const articleRoute = (path) => {
+  const m = path.match(/^\/insights\/([a-z0-9-]+)$/);
+  const a = m && findInsight(m[1]);
+  return a ? { el: InsightArticle, props: { slug: a.slug }, title: `${a.seoTitle} | DevHusTech` } : null;
 };
 
 export default function App() {
@@ -31,7 +41,7 @@ export default function App() {
   const { services } = useServices();
   const { settings, locked } = useSettings();
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
-  const route = ROUTES[clean];
+  const route = ROUTES[clean] || articleRoute(clean);
   const Page = route?.el || NotFound;
 
   useEffect(() => {
@@ -64,7 +74,7 @@ export default function App() {
         <Logo3D active={clean === '/'} />
         <Nav />
         <main className="over" key={clean}>
-          <div className="route-fade"><Page /></div>
+          <div className="route-fade"><Page {...(route?.props || {})} /></div>
         </main>
         <Footer />
       </div>
