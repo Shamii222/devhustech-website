@@ -22,6 +22,7 @@ export default function Footer() {
           <ul className="grid gap-2 text-silver">
             {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-ink">{n.label}</Link></li>)}
             <li><Link to="/quote" className="hover:text-ink">Get a Quote</Link></li>
+            <li><Link to="/insights" className="hover:text-ink">Insights</Link></li>
           </ul>
         </div>
         <div className="lg:col-span-4">
