@@ -1,7 +1,8 @@
 // Runs after `vite build`. Gives every page its own HTML file with the right title,
 // description, canonical link and some plain text, so search engines and link previews
 // can read each page without running JavaScript. Also writes sitemap.xml.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { INSIGHTS } from '../src/data/insights.js';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -9,7 +10,7 @@ const SITE = 'https://devhustech.com';
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const base = readFileSync(join(dist, 'index.html'), 'utf8');
 
-const NAV = `<nav><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services &amp; pricing</a> · <a href="/contact">Contact</a> · <a href="/quote">Get a quote</a></nav>`;
+const NAV = `<nav><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services &amp; pricing</a> · <a href="/contact">Contact</a> · <a href="/quote">Get a quote</a> · <a href="/insights/">Insights</a></nav>`;
 const FOOT = `<p>Email <a href="mailto:info@devhustech.com">info@devhustech.com</a> · WhatsApp <a href="https://wa.me/27792974487">+27 79 297 4487</a> · <a href="https://www.instagram.com/dev_hustech/">Instagram</a> · <a href="https://www.linkedin.com/in/devhus-tech-447981457/">LinkedIn</a></p>`;
 
 const PAGES = [
@@ -65,6 +66,57 @@ const PAGES = [
   },
 ];
 
+// Insights: the list page and one page per article (full text for crawlers).
+const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+PAGES.push({
+  path: '/insights/',
+  file: 'insights/index.html',
+  title: 'Insights: Website Guides for South African Businesses | DevHusTech',
+  description: 'Straight answers about websites: costs, payment gateways, SEO and running a website in South Africa, from the DevHusTech team.',
+  body: `<h1>Insights: straight answers about websites</h1>
+<ul>${INSIGHTS.map((a) => `<li><a href="/insights/${a.slug}">${a.title}</a> (${fmtDate(a.date)}): ${a.excerpt}</li>`).join('')}</ul>`,
+  priority: '0.6',
+});
+for (const a of INSIGHTS) {
+  const url = `https://devhustech.com/insights/${a.slug}`;
+  PAGES.push({
+    path: `/insights/${a.slug}`,
+    file: `insights/${a.slug}.html`,
+    title: `${a.seoTitle} | DevHusTech`,
+    description: a.description,
+    ogType: 'article',
+    body: `<p><a href="/insights/">Insights</a></p><article><h1>${a.title}</h1><p>DevHusTech · ${fmtDate(a.date)}</p>${a.body}</article>`,
+    extraSchema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          headline: a.title,
+          description: a.description,
+          datePublished: a.date,
+          dateModified: a.updated || a.date,
+          mainEntityOfPage: url,
+          url,
+          image: 'https://devhustech.com/og-image.jpg',
+          inLanguage: 'en-ZA',
+          author: { '@type': 'Organization', name: 'DevHusTech', url: 'https://devhustech.com/' },
+          publisher: { '@type': 'Organization', name: 'DevHusTech', logo: { '@type': 'ImageObject', url: 'https://devhustech.com/favicon-192.png' } },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://devhustech.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://devhustech.com/insights/' },
+            { '@type': 'ListItem', position: 3, name: a.title, item: url },
+          ],
+        },
+      ],
+    },
+    lastmod: a.updated || a.date,
+    priority: '0.6',
+  });
+}
+
 const SCHEMA = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -103,16 +155,19 @@ for (const p of PAGES) {
   h = set(h, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${esc(p.title)}" />`, 'twitter:title');
   h = set(h, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${esc(p.description)}" />`, 'twitter:description');
   if (p.schema) h = h.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(SCHEMA)}</script>\n  </head>`);
+  if (p.extraSchema) h = h.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(p.extraSchema)}</script>\n  </head>`);
+  if (p.ogType) h = h.replace(/<meta property="og:type" content="[^"]*" \/>/, `<meta property="og:type" content="${p.ogType}" />`);
   // Plain text for crawlers; React replaces it as soon as the app starts
   // (it only becomes visible if the app has not started after 4 seconds).
   h = set(h, /<div id="root"><\/div>/, `<div id="root"><style>.seo-fallback{max-width:760px;margin:0 auto;padding:48px 20px;font-family:Inter,Arial,sans-serif;color:#c9cfdc;opacity:0;animation:seo-show 0s 4s forwards}.seo-fallback a{color:#a78bfa}@keyframes seo-show{to{opacity:1}}</style><div class="seo-fallback">${NAV}${p.body}${FOOT}</div></div>`, 'root');
+  mkdirSync(dirname(join(dist, p.file)), { recursive: true });
   writeFileSync(join(dist, p.file), h);
 }
 
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
+${PAGES.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${p.lastmod || today}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
