@@ -1,4 +1,5 @@
 import Split from '../components/Split.jsx';
+import { Link } from '../lib/router.jsx';
 import BillingToggle from '../components/BillingToggle.jsx';
 import { ServiceCard } from '../components/ServiceCard.jsx';
 import ServiceSkeleton from '../components/ServiceSkeleton.jsx';
@@ -68,6 +69,10 @@ export default function Services() {
               <p className="text-silver/85 mt-4 max-w-3xl">{a}</p>
             </details>
           ))}
+        </div>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-silver">
+          <Link to="/insights/website-cost-south-africa" className="hover:text-ink">How much does a website cost in South Africa? →</Link>
+          <Link to="/insights/payment-gateways-south-africa" className="hover:text-ink">PayFast, Yoco, Ozow or Paystack? →</Link>
         </div>
       </section>
     </>

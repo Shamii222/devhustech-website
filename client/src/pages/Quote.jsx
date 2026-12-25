@@ -105,6 +105,7 @@ export default function Quote() {
           <EmailLink email={SITE.email} subject="Quote request" className="hover:text-ink" />
           <a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="hover:text-ink inline-flex items-center gap-2"><WaIcon /> {SITE.phoneDisplay} (WhatsApp)</a>
         </div>
+        <p className="mt-8 text-silver/80 rise">Not sure about budget? Read <Link to="/insights/website-cost-south-africa" className="text-ink underline decoration-indigo/60 underline-offset-4">how much a website costs in South Africa</Link>.</p>
       </div>
 
       <div className="lg:col-span-7">
